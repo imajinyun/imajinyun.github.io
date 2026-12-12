@@ -1,0 +1,444 @@
+<!doctype html><html lang=zh-cn><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noodp"><title>PHP74 新特性 - Jinyun's Notes</title><meta name=Description content="进一寸有进一寸的欢喜，退一步有退一步的从容"><meta property="og:url" content="https://note.nolang.xyz/posts/php-php74-new-features/"><meta property="og:site_name" content="Jinyun's Notes"><meta property="og:title" content="PHP74 新特性"><meta property="og:description" content="整理一下 PHP-7.4.0 提供的一些改进和新特性。"><meta property="og:locale" content="zh_CN"><meta property="og:type" content="article"><meta property="article:section" content="posts"><meta property="article:published_time" content="2019-11-29T18:53:50+08:00"><meta property="article:modified_time" content="2019-11-29T18:53:50+08:00"><meta property="article:tag" content="PHP"><meta property="og:see_also" content="https://note.nolang.xyz/posts/php-src-learning2/"><meta property="og:see_also" content="https://note.nolang.xyz/posts/php-src-learning1/"><meta property="og:see_also" content="https://note.nolang.xyz/posts/php-array-sort/"><meta property="og:see_also" content="https://note.nolang.xyz/posts/php-some-ingenious-ways/"><meta property="og:see_also" content="https://note.nolang.xyz/posts/php-swoole-get-started/"><meta property="og:see_also" content="https://note.nolang.xyz/posts/php-get-file-extension/"><meta name=twitter:card content="summary"><meta name=twitter:title content="PHP74 新特性"><meta name=twitter:description content="整理一下 PHP-7.4.0 提供的一些改进和新特性。"><meta name=application-name content="进一寸有进一寸的欢喜，退一步有退一步的从容"><meta name=apple-mobile-web-app-title content="进一寸有进一寸的欢喜，退一步有退一步的从容"><meta name=theme-color content="#ffffff"><meta name=msapplication-TileColor content="#da532c"><link rel=icon href=https://inotes.oss-cn-beijing.aliyuncs.com/common/201812/logo.svg><link rel=apple-touch-icon sizes=180x180 href=https://note.nolang.xyz/apple-touch-icon.png><link rel=mask-icon href=https://note.nolang.xyz/safari-pinned-tab.svg color=#5bbad5><link rel=manifest href=https://note.nolang.xyz/site.webmanifest><link rel=canonical href=https://note.nolang.xyz/posts/php-php74-new-features/><link rel=prev href=https://note.nolang.xyz/posts/mysql-data-types/><link rel=next href=https://note.nolang.xyz/posts/php-some-ingenious-ways/><link rel=stylesheet href=https://note.nolang.xyz/css/style.min.css><link rel=preload href=https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.1.1/css/all.min.css as=style onload='this.onload=null,this.rel="stylesheet"'><noscript><link rel=stylesheet href=https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.1.1/css/all.min.css></noscript><link rel=preload href=https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css as=style onload='this.onload=null,this.rel="stylesheet"'><noscript><link rel=stylesheet href=https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css></noscript><script type=application/ld+json>{"@context":"http://schema.org","@type":"BlogPosting","headline":"PHP74 新特性","inLanguage":"zh-cn","mainEntityOfPage":{"@type":"WebPage","@id":"https:\/\/note.nolang.xyz\/posts\/php-php74-new-features\/"},"genre":"posts","keywords":"PHP","wordcount":1168,"url":"https:\/\/note.nolang.xyz\/posts\/php-php74-new-features\/","datePublished":"2019-11-29T18:53:50+08:00","dateModified":"2019-11-29T18:53:50+08:00","publisher":{"@type":"Organization","name":""},"author":{"@type":"Person","name":"作者"},"description":""}</script></head><body data-header-desktop=fixed data-header-mobile=auto><script type=text/javascript>(window.localStorage&&localStorage.getItem("theme")?localStorage.getItem("theme")==="dark":"auto"==="auto"?window.matchMedia("(prefers-color-scheme: dark)").matches:"auto"==="dark")&&document.body.setAttribute("theme","dark")</script><div id=mask></div><div class=wrapper><header class=desktop id=header-desktop><div class=header-wrapper><div class=header-title><a href=https://note.nolang.xyz/ title="Jinyun's Notes"><span class=header-title-pre><i class='fa fa-charging-station'></i></span>Jinyun's Notes</a></div><div class=menu><div class=menu-inner><a class=menu-item href=https://note.nolang.xyz/posts/><i class='fa-solid fa-sun'></i> 笔记 </a><a class=menu-item href=https://note.nolang.xyz/tags/><i class='fa-solid fa-tags'></i> 标签 </a><a class=menu-item href=https://note.nolang.xyz/categories/><i class='fa-solid fa-layer-group'></i> 分类 </a><a class=menu-item href=https://note.nolang.xyz/docs/><i class='fa-solid fa-file-word'></i> 文档 </a><a class=menu-item href=https://note.nolang.xyz/links/><i class='fa fa-link'></i> 友链 </a><a class=menu-item href=https://note.nolang.xyz/about/><i class='fa fa-paper-plane'></i> 关于 </a><span class="menu-item delimiter"></span><span class="menu-item search" id=search-desktop>
+<input type=text placeholder="🐶 Enter keyword search..." id=search-input-desktop>
+<a href=javascript:void(0); class="search-button search-toggle" id=search-toggle-desktop title=搜索><i class="fas fa-search fa-fw" aria-hidden=true></i>
+</a><a href=javascript:void(0); class="search-button search-clear" id=search-clear-desktop title=清空><i class="fas fa-times-circle fa-fw" aria-hidden=true></i>
+</a><span class="search-button search-loading" id=search-loading-desktop><i class="fas fa-spinner fa-fw fa-spin" aria-hidden=true></i>
+</span></span><a href=javascript:void(0); class="menu-item theme-switch" title=切换主题><i class="fas fa-adjust fa-fw" aria-hidden=true></i></a></div></div></div></header><header class=mobile id=header-mobile><div class=header-container><div class=header-wrapper><div class=header-title><a href=https://note.nolang.xyz/ title="Jinyun's Notes"><span class=header-title-pre><i class='fa fa-charging-station'></i></span>Jinyun's Notes</a></div><div class=menu-toggle id=menu-toggle-mobile><span></span><span></span><span></span></div></div><div class=menu id=menu-mobile><div class=search-wrapper><div class="search mobile" id=search-mobile><input type=text placeholder="🐶 Enter keyword search..." id=search-input-mobile>
+<a href=javascript:void(0); class="search-button search-toggle" id=search-toggle-mobile title=搜索><i class="fas fa-search fa-fw" aria-hidden=true></i>
+</a><a href=javascript:void(0); class="search-button search-clear" id=search-cancel-mobile title=清空><i class="fas fa-times-circle fa-fw" aria-hidden=true></i>
+</a><span class="search-button search-loading" id=search-loading-mobile><i class="fas fa-spinner fa-fw fa-spin" aria-hidden=true></i></span></div><a href=javascript:void(0); class=search-cancel id=search-cancel-mobile>取消</a></div><a class=menu-item href=https://note.nolang.xyz/posts/ title><i class='fa-solid fa-sun'></i>笔记</a><a class=menu-item href=https://note.nolang.xyz/tags/ title><i class='fa-solid fa-tags'></i>标签</a><a class=menu-item href=https://note.nolang.xyz/categories/ title><i class='fa-solid fa-layer-group'></i>分类</a><a class=menu-item href=https://note.nolang.xyz/docs/ title><i class='fa-solid fa-file-word'></i>文档</a><a class=menu-item href=https://note.nolang.xyz/links/ title><i class='fa fa-link'></i>友链</a><a class=menu-item href=https://note.nolang.xyz/about/ title><i class='fa fa-paper-plane'></i>关于</a><a href=javascript:void(0); class="menu-item theme-switch" title=切换主题>
+<i class="fas fa-adjust fa-fw" aria-hidden=true></i></a></div></div></header><div class="search-dropdown desktop"><div id=search-dropdown-desktop></div></div><div class="search-dropdown mobile"><div id=search-dropdown-mobile></div></div><main class=main><div class=container><div class=toc id=toc-auto><h2 class=toc-title>目录</h2><div class=toc-content id=toc-content-auto></div></div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">PHP74 新特性</h1><div class=post-meta><div class=post-meta-line><span class=post-author><a href=https://note.nolang.xyz/ title=Author rel=author class=author><i class="fas fa-user-circle fa-fw" aria-hidden=true></i>作者</a></span>&nbsp;<span class=post-category>收录于 <a href=https://note.nolang.xyz/categories/php/><i class="far fa-folder fa-fw" aria-hidden=true></i>PHP</a></span></div><div class=post-meta-line><i class="far fa-calendar-alt fa-fw" aria-hidden=true></i>&nbsp;<time datetime=2019-11-29>2019-11-29</time>&nbsp;<i class="fas fa-pencil-alt fa-fw" aria-hidden=true></i>&nbsp;约 1168 字&nbsp;
+<i class="far fa-clock fa-fw" aria-hidden=true></i>&nbsp;预计阅读 3 分钟&nbsp;</div></div><div class="details toc" id=toc-static data-kept><div class="details-summary toc-title"><span>目录</span>
+<span><i class="details-icon fas fa-angle-right" aria-hidden=true></i></span></div><div class="details-content toc-content" id=toc-content-static><nav id=TableOfContents><ul><li><a href=#有类型的类属性>有类型的类属性</a></li><li><a href=#箭头函数>箭头函数</a></li><li><a href=#有限返回类型协变和参数类型逆变>有限返回类型协变和参数类型逆变</a></li><li><a href=#null-合并运算符>NULL 合并运算符</a></li><li><a href=#在数组内部展开元素>在数组内部展开元素</a></li><li><a href=#数字字面量分隔符>数字字面量分隔符</a></li><li><a href=#弱引用>弱引用</a></li><li><a href=#允许来自-tostring-的异常>允许来自 toString() 的异常</a></li><li><a href=#opcache-预加载>Opcache 预加载</a></li><li><a href=#一些不推荐>一些不推荐</a></li><li><a href=#从核心中移除的扩展>从核心中移除的扩展</a></li></ul></nav></div></div><div class=content id=content><p>整理一下 PHP-7.4.0 提供的一些改进和新特性。</p><ul><li><a href=https://www.php.net/manual/zh/migration74.new-features.php#migration74.new-features.core.typed-properties target=_blank rel="noopener noreffer">Typed Properties</a></li><li><a href=https://www.php.net/manual/zh/migration74.new-features.php#migration74.new-features.core.arrow-functions target=_blank rel="noopener noreffer">Array Functions</a></li><li><a href=https://www.php.net/manual/zh/migration74.new-features.php#migration74.new-features.core.type-variance target=_blank rel="noopener noreffer">Limited Return Type Convariance and Argument Type Contravariance</a></li><li><a href=https://www.php.net/manual/zh/migration74.new-features.php#migration74.new-features.core.unpack-inside-array target=_blank rel="noopener noreffer">Unpacking Inside Arrays</a></li><li><a href=https://www.php.net/manual/zh/migration74.new-features.php#migration74.new-features.core.numeric-literal-separator target=_blank rel="noopener noreffer">Numeric Literal Separator</a></li><li><a href=https://www.php.net/manual/zh/migration74.new-features.php#migration74.new-features.core.weakreference target=_blank rel="noopener noreffer">Weak References</a></li><li><a href=https://www.php.net/manual/zh/migration74.new-features.php#migration74.new-features.core.tostring-exceptions target=_blank rel="noopener noreffer">Allow Exception from __toString()</a></li><li><a href=https://www.php.net/manual/zh/opcache.configuration.php#ini.opcache.preload target=_blank rel="noopener noreffer">Opcache Preloading</a></li><li><a href=https://www.php.net/manual/zh/migration74.deprecated.php target=_blank rel="noopener noreffer">Several Deprecations</a></li><li><a href=https://www.php.net/manual/zh/migration74.deprecated.php target=_blank rel="noopener noreffer">Extensions Removed from the Core</a></li></ul><h2 id=有类型的类属性>有类型的类属性</h2><p>类属性现在支持类型声明。</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-php data-lang=php><span class=line><span class=cl><span class=o>&lt;?</span><span class=nx>php</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>class</span> <span class=nc>User</span>
+</span></span><span class=line><span class=cl><span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>public</span> <span class=nx>int</span> <span class=nv>$id</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=k>public</span> <span class=nx>string</span> <span class=nv>$name</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nv>$user</span> <span class=o>=</span> <span class=k>new</span> <span class=nx>User</span><span class=p>();</span>
+</span></span><span class=line><span class=cl><span class=nv>$user</span><span class=o>-&gt;</span><span class=na>id</span> <span class=o>=</span> <span class=s1>&#39;123&#39;</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=nv>$user</span><span class=o>-&gt;</span><span class=na>name</span> <span class=o>=</span> <span class=mi>123</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nx>var_dump</span><span class=p>(</span><span class=nv>$user</span><span class=o>-&gt;</span><span class=na>id</span><span class=p>,</span> <span class=nv>$user</span><span class=o>-&gt;</span><span class=na>name</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c1>// 结果
+</span></span></span><span class=line><span class=cl><span class=nx>int</span><span class=p>(</span><span class=mi>123</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=nx>string</span><span class=p>(</span><span class=mi>3</span><span class=p>)</span> <span class=s2>&#34;123&#34;</span>
+</span></span></code></pre></td></tr></table></div></div><h2 id=箭头函数>箭头函数</h2><p>箭头函数为使用隐式按值范围绑定定义函数提供了一种简写语法。</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-php data-lang=php><span class=line><span class=cl><span class=o>&lt;?</span><span class=nx>php</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nv>$factor</span> <span class=o>=</span> <span class=mi>10</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=nv>$nums</span> <span class=o>=</span> <span class=nx>array_map</span><span class=p>(</span><span class=nx>fn</span><span class=p>(</span><span class=nv>$n</span><span class=p>)</span> <span class=o>=&gt;</span> <span class=nv>$n</span> <span class=o>*</span> <span class=nv>$factor</span><span class=p>,</span> <span class=p>[</span><span class=mi>1</span><span class=p>,</span> <span class=mi>2</span><span class=p>,</span> <span class=mi>3</span><span class=p>,</span> <span class=mi>4</span><span class=p>]);</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nx>var_dump</span><span class=p>(</span><span class=nv>$nums</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c1>// 结果
+</span></span></span><span class=line><span class=cl><span class=k>array</span><span class=p>(</span><span class=mi>4</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=p>[</span><span class=mi>0</span><span class=p>]</span><span class=o>=&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=nx>int</span><span class=p>(</span><span class=mi>10</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>  <span class=p>[</span><span class=mi>1</span><span class=p>]</span><span class=o>=&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=nx>int</span><span class=p>(</span><span class=mi>20</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>  <span class=p>[</span><span class=mi>2</span><span class=p>]</span><span class=o>=&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=nx>int</span><span class=p>(</span><span class=mi>30</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>  <span class=p>[</span><span class=mi>3</span><span class=p>]</span><span class=o>=&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=nx>int</span><span class=p>(</span><span class=mi>40</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span></code></pre></td></tr></table></div></div><h2 id=有限返回类型协变和参数类型逆变>有限返回类型协变和参数类型逆变</h2><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span><span class=lnt>20
+</span><span class=lnt>21
+</span><span class=lnt>22
+</span><span class=lnt>23
+</span><span class=lnt>24
+</span><span class=lnt>25
+</span><span class=lnt>26
+</span><span class=lnt>27
+</span><span class=lnt>28
+</span><span class=lnt>29
+</span><span class=lnt>30
+</span><span class=lnt>31
+</span><span class=lnt>32
+</span><span class=lnt>33
+</span><span class=lnt>34
+</span><span class=lnt>35
+</span><span class=lnt>36
+</span><span class=lnt>37
+</span><span class=lnt>38
+</span><span class=lnt>39
+</span><span class=lnt>40
+</span><span class=lnt>41
+</span><span class=lnt>42
+</span><span class=lnt>43
+</span><span class=lnt>44
+</span><span class=lnt>45
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-php data-lang=php><span class=line><span class=cl><span class=o>&lt;?</span><span class=nx>php</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>class</span> <span class=nc>A</span>
+</span></span><span class=line><span class=cl><span class=p>{</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>class</span> <span class=nc>B</span> <span class=k>extends</span> <span class=nx>A</span>
+</span></span><span class=line><span class=cl><span class=p>{</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>class</span> <span class=nc>Producer</span>
+</span></span><span class=line><span class=cl><span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>public</span> <span class=k>function</span> <span class=nf>method</span><span class=p>()</span><span class=o>:</span> <span class=nx>A</span>
+</span></span><span class=line><span class=cl>    <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=k>echo</span> <span class=no>__METHOD__</span><span class=p>,</span> <span class=nx>PHP_EOL</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>        <span class=k>return</span> <span class=k>new</span> <span class=nx>A</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>class</span> <span class=nc>ChildProducer</span> <span class=k>extends</span> <span class=nx>Producer</span>
+</span></span><span class=line><span class=cl><span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>public</span> <span class=k>function</span> <span class=nf>method</span><span class=p>()</span><span class=o>:</span> <span class=nx>B</span>
+</span></span><span class=line><span class=cl>    <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=k>echo</span> <span class=no>__METHOD__</span><span class=p>,</span> <span class=nx>PHP_EOL</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>        <span class=k>return</span> <span class=k>new</span> <span class=nx>B</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nv>$producer</span> <span class=o>=</span> <span class=k>new</span> <span class=nx>Producer</span><span class=p>();</span>
+</span></span><span class=line><span class=cl><span class=nv>$childProducer</span> <span class=o>=</span> <span class=k>new</span> <span class=nx>ChildProducer</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>if</span> <span class=p>(</span><span class=nv>$producer</span><span class=o>-&gt;</span><span class=na>method</span><span class=p>()</span> <span class=nx>instanceof</span> <span class=nx>A</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=nx>var_dump</span><span class=p>(</span><span class=s1>&#39;我特么就返回 A 的实例&#39;</span><span class=p>);</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl><span class=k>if</span> <span class=p>(</span><span class=nv>$childProducer</span><span class=o>-&gt;</span><span class=na>method</span><span class=p>()</span> <span class=nx>instanceof</span> <span class=nx>B</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=nx>var_dump</span><span class=p>(</span><span class=s1>&#39;我特么就返回 B 的实例&#39;</span><span class=p>);</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c1>// 结果
+</span></span></span><span class=line><span class=cl><span class=nx>Producer</span><span class=o>::</span><span class=na>method</span>
+</span></span><span class=line><span class=cl><span class=nx>string</span><span class=p>(</span><span class=mi>30</span><span class=p>)</span> <span class=s2>&#34;我特么就返回 A 的实例&#34;</span>
+</span></span><span class=line><span class=cl><span class=nx>ChildProducer</span><span class=o>::</span><span class=na>method</span>
+</span></span><span class=line><span class=cl><span class=nx>string</span><span class=p>(</span><span class=mi>30</span><span class=p>)</span> <span class=s2>&#34;我特么就返回 B 的实例&#34;</span>
+</span></span></code></pre></td></tr></table></div></div><h2 id=null-合并运算符>NULL 合并运算符</h2><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span><span class=lnt>20
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-php data-lang=php><span class=line><span class=cl><span class=o>&lt;?</span><span class=nx>php</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>function</span> <span class=nf>defaultValue</span><span class=p>()</span><span class=o>:</span> <span class=nx>string</span>
+</span></span><span class=line><span class=cl><span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>return</span> <span class=s1>&#39;&#39;</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nv>$array</span> <span class=o>=</span> <span class=nv>$_REQUEST</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c1>// PHP74 之前
+</span></span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>if</span> <span class=p>(</span><span class=o>!</span> <span class=nx>isset</span><span class=p>(</span><span class=nv>$array</span><span class=p>[</span><span class=s1>&#39;key&#39;</span><span class=p>]))</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=nv>$array</span><span class=p>[</span><span class=s1>&#39;key&#39;</span><span class=p>]</span> <span class=o>=</span> <span class=nx>defaultValue</span><span class=p>();</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c1>// PHP74 开始
+</span></span></span><span class=line><span class=cl><span class=nv>$array</span><span class=p>[</span><span class=s1>&#39;key&#39;</span><span class=p>]</span> <span class=o>??=</span> <span class=nx>defaultValue</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c1>// 虽然以下代码也可以，但是本人强烈反对这样写，不要问我为什么。代码块我总是用 {} 包起来
+</span></span></span><span class=line><span class=cl><span class=k>if</span> <span class=p>(</span><span class=o>!</span> <span class=nx>isset</span><span class=p>(</span><span class=nv>$array</span><span class=p>[</span><span class=s1>&#39;key&#39;</span><span class=p>]))</span> <span class=nv>$array</span><span class=p>[</span><span class=s1>&#39;key&#39;</span><span class=p>]</span> <span class=o>=</span> <span class=nx>defaultValue</span><span class=p>();</span>
+</span></span></code></pre></td></tr></table></div></div><h2 id=在数组内部展开元素>在数组内部展开元素</h2><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span><span class=lnt>20
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-php data-lang=php><span class=line><span class=cl><span class=o>&lt;?</span><span class=nx>php</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nv>$parts</span> <span class=o>=</span> <span class=p>[</span><span class=s1>&#39;apple&#39;</span><span class=p>,</span> <span class=s1>&#39;pear&#39;</span><span class=p>];</span>
+</span></span><span class=line><span class=cl><span class=nv>$fruits</span> <span class=o>=</span> <span class=p>[</span><span class=s1>&#39;banana&#39;</span><span class=p>,</span> <span class=s1>&#39;orange&#39;</span><span class=p>,</span> <span class=o>...</span><span class=nv>$parts</span><span class=p>,</span> <span class=s1>&#39;watermelon&#39;</span><span class=p>];</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nx>var_dump</span><span class=p>(</span><span class=nv>$fruits</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c1>// 结果
+</span></span></span><span class=line><span class=cl><span class=k>array</span><span class=p>(</span><span class=mi>5</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=p>[</span><span class=mi>0</span><span class=p>]</span><span class=o>=&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=nx>string</span><span class=p>(</span><span class=mi>6</span><span class=p>)</span> <span class=s2>&#34;banana&#34;</span>
+</span></span><span class=line><span class=cl>  <span class=p>[</span><span class=mi>1</span><span class=p>]</span><span class=o>=&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=nx>string</span><span class=p>(</span><span class=mi>6</span><span class=p>)</span> <span class=s2>&#34;orange&#34;</span>
+</span></span><span class=line><span class=cl>  <span class=p>[</span><span class=mi>2</span><span class=p>]</span><span class=o>=&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=nx>string</span><span class=p>(</span><span class=mi>5</span><span class=p>)</span> <span class=s2>&#34;apple&#34;</span>
+</span></span><span class=line><span class=cl>  <span class=p>[</span><span class=mi>3</span><span class=p>]</span><span class=o>=&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=nx>string</span><span class=p>(</span><span class=mi>4</span><span class=p>)</span> <span class=s2>&#34;pear&#34;</span>
+</span></span><span class=line><span class=cl>  <span class=p>[</span><span class=mi>4</span><span class=p>]</span><span class=o>=&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=nx>string</span><span class=p>(</span><span class=mi>10</span><span class=p>)</span> <span class=s2>&#34;watermelon&#34;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span></code></pre></td></tr></table></div></div><h2 id=数字字面量分隔符>数字字面量分隔符</h2><blockquote><p>人眼并未针对快速解析长数字序列进行优化。 因此，缺少视觉分隔符会使读取和调试代码花费更长的时间，并可能导致意外错误。</p></blockquote><p>所以 <strong>数字字面量分隔符</strong> 就是解决人眼快速识别而做出的优化，你看，代码的的确确是机器去执行的，但更重要的是 <strong>可读</strong>、<strong>可写</strong>、<em>可赏</em>、<em>可赞</em> 😂。</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>6.674_083e-11<span class=p>;</span> // float
+</span></span><span class=line><span class=cl>299_792_458<span class=p>;</span>   // decimal
+</span></span><span class=line><span class=cl>0xCAFE_F00D<span class=p>;</span>   // hexadecimal
+</span></span><span class=line><span class=cl>0b0101_1111<span class=p>;</span>   // binary
+</span></span><span class=line><span class=cl>0137_041<span class=p>;</span>      // octal
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>1_000_000<span class=p>;</span> // versus <span class=m>1000000</span>
+</span></span><span class=line><span class=cl>3.141_592<span class=p>;</span> // versus 3.141592
+</span></span><span class=line><span class=cl>0x02_56_12<span class=p>;</span> // versus 0x025612
+</span></span><span class=line><span class=cl>0b0010_1101<span class=p>;</span> // versus 0b00101101
+</span></span><span class=line><span class=cl>0267_3432<span class=p>;</span> // versus <span class=m>02673432</span>
+</span></span><span class=line><span class=cl>1_123.456_7e2 // versus 1123.4567e2
+</span></span></code></pre></td></tr></table></div></div><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-php data-lang=php><span class=line><span class=cl><span class=o>&lt;?</span><span class=nx>php</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nx>usleep</span><span class=p>(</span><span class=mi>345126</span><span class=p>);</span> <span class=c1>// without separator
+</span></span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nx>usleep</span><span class=p>(</span><span class=mi>345_126</span><span class=p>);</span> <span class=c1>// with separator
+</span></span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>if</span> <span class=p>(</span><span class=mi>12345678989876</span> <span class=o>===</span> <span class=mi>12345678998876</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>echo</span> <span class=s1>&#39;Equal&#39;</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span> <span class=k>else</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>echo</span> <span class=s1>&#39;Unequal&#39;</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>echo</span> <span class=nx>PHP_EOL</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>if</span> <span class=p>(</span><span class=mi>12_345_678_989_876</span> <span class=o>===</span> <span class=mi>12_345_678_998_876</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>echo</span> <span class=s1>&#39;Equal&#39;</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span> <span class=k>else</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>echo</span> <span class=s1>&#39;Unequal&#39;</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span></code></pre></td></tr></table></div></div><h2 id=弱引用>弱引用</h2><h2 id=允许来自-tostring-的异常>允许来自 toString() 的异常</h2><ul><li><a href="https://bugs.php.net/bug.php?id=53648" target=_blank rel="noopener noreffer">Request #53648 Allow __toString() to throw exceptions</a></li></ul><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span><span class=lnt>20
+</span><span class=lnt>21
+</span><span class=lnt>22
+</span><span class=lnt>23
+</span><span class=lnt>24
+</span><span class=lnt>25
+</span><span class=lnt>26
+</span><span class=lnt>27
+</span><span class=lnt>28
+</span><span class=lnt>29
+</span><span class=lnt>30
+</span><span class=lnt>31
+</span><span class=lnt>32
+</span><span class=lnt>33
+</span><span class=lnt>34
+</span><span class=lnt>35
+</span><span class=lnt>36
+</span><span class=lnt>37
+</span><span class=lnt>38
+</span><span class=lnt>39
+</span><span class=lnt>40
+</span><span class=lnt>41
+</span><span class=lnt>42
+</span><span class=lnt>43
+</span><span class=lnt>44
+</span><span class=lnt>45
+</span><span class=lnt>46
+</span><span class=lnt>47
+</span><span class=lnt>48
+</span><span class=lnt>49
+</span><span class=lnt>50
+</span><span class=lnt>51
+</span><span class=lnt>52
+</span><span class=lnt>53
+</span><span class=lnt>54
+</span><span class=lnt>55
+</span><span class=lnt>56
+</span><span class=lnt>57
+</span><span class=lnt>58
+</span><span class=lnt>59
+</span><span class=lnt>60
+</span><span class=lnt>61
+</span><span class=lnt>62
+</span><span class=lnt>63
+</span><span class=lnt>64
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-php data-lang=php><span class=line><span class=cl><span class=o>&lt;?</span><span class=nx>php</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>class</span> <span class=nc>CustomException</span> <span class=k>extends</span> <span class=nx>\Exception</span>
+</span></span><span class=line><span class=cl><span class=p>{</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>class</span> <span class=nc>Foo</span>
+</span></span><span class=line><span class=cl><span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>public</span> <span class=k>function</span> <span class=fm>__toString</span><span class=p>()</span>
+</span></span><span class=line><span class=cl>    <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=k>throw</span> <span class=k>new</span> <span class=nx>CustomException</span><span class=p>(</span><span class=s1>&#39;Oops!&#39;</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nv>$foo</span> <span class=o>=</span> <span class=k>new</span> <span class=nx>Foo</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>try</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=nx>var_dump</span><span class=p>((</span><span class=nx>string</span><span class=p>)</span> <span class=nv>$foo</span><span class=p>);</span>
+</span></span><span class=line><span class=cl><span class=p>}</span> <span class=k>catch</span> <span class=p>(</span><span class=nx>CustomException</span> <span class=nv>$e</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=nx>var_dump</span><span class=p>(</span><span class=nv>$e</span><span class=p>);</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c1>// 结果
+</span></span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c1>// PHP56
+</span></span></span><span class=line><span class=cl><span class=nx>PHP</span> <span class=nx>Fatal</span> <span class=nx>error</span><span class=o>:</span>  <span class=nx>Method</span> <span class=nx>Foo</span><span class=o>::</span><span class=na>__toString</span><span class=p>()</span> <span class=nx>must</span> <span class=k>not</span> <span class=k>throw</span> <span class=nx>an</span> <span class=nx>exception</span> <span class=nx>in</span> <span class=o>/</span><span class=nx>path</span><span class=o>/</span><span class=nx>to</span><span class=o>/</span><span class=nx>User</span><span class=o>.</span><span class=nx>php</span> <span class=nx>on</span> <span class=nx>line</span> <span class=mi>0</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c1>// PHP73
+</span></span></span><span class=line><span class=cl><span class=nx>PHP</span> <span class=nx>Fatal</span> <span class=nx>error</span><span class=o>:</span>  <span class=nx>Method</span> <span class=nx>Foo</span><span class=o>::</span><span class=na>__toString</span><span class=p>()</span> <span class=nx>must</span> <span class=k>not</span> <span class=k>throw</span> <span class=nx>an</span> <span class=nx>exception</span><span class=p>,</span> <span class=nx>caught</span> <span class=nx>CustomException</span><span class=o>:</span> <span class=nx>Oops</span><span class=o>!</span> <span class=nx>in</span> <span class=o>/</span><span class=nx>path</span><span class=o>/</span><span class=nx>to</span><span class=o>/</span><span class=nx>a</span><span class=o>.</span><span class=nx>php</span> <span class=nx>on</span> <span class=nx>line</span> <span class=mi>0</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c1>// PHP74
+</span></span></span><span class=line><span class=cl><span class=nx>object</span><span class=p>(</span><span class=nx>CustomException</span><span class=p>)</span><span class=c1>#2 (7) {
+</span></span></span><span class=line><span class=cl>  <span class=p>[</span><span class=s2>&#34;message&#34;</span><span class=o>:</span><span class=k>protected</span><span class=p>]</span><span class=o>=&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=nx>string</span><span class=p>(</span><span class=mi>5</span><span class=p>)</span> <span class=s2>&#34;Oops!&#34;</span>
+</span></span><span class=line><span class=cl>  <span class=p>[</span><span class=s2>&#34;string&#34;</span><span class=o>:</span><span class=s2>&#34;Exception&#34;</span><span class=o>:</span><span class=k>private</span><span class=p>]</span><span class=o>=&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=nx>string</span><span class=p>(</span><span class=mi>0</span><span class=p>)</span> <span class=s2>&#34;&#34;</span>
+</span></span><span class=line><span class=cl>  <span class=p>[</span><span class=s2>&#34;code&#34;</span><span class=o>:</span><span class=k>protected</span><span class=p>]</span><span class=o>=&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=nx>int</span><span class=p>(</span><span class=mi>0</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>  <span class=p>[</span><span class=s2>&#34;file&#34;</span><span class=o>:</span><span class=k>protected</span><span class=p>]</span><span class=o>=&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=nx>string</span><span class=p>(</span><span class=mi>47</span><span class=p>)</span> <span class=s2>&#34;/Users/xxx/Codes/example/untitled/User.php&#34;</span>
+</span></span><span class=line><span class=cl>  <span class=p>[</span><span class=s2>&#34;line&#34;</span><span class=o>:</span><span class=k>protected</span><span class=p>]</span><span class=o>=&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=nx>int</span><span class=p>(</span><span class=mi>11</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>  <span class=p>[</span><span class=s2>&#34;trace&#34;</span><span class=o>:</span><span class=s2>&#34;Exception&#34;</span><span class=o>:</span><span class=k>private</span><span class=p>]</span><span class=o>=&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=k>array</span><span class=p>(</span><span class=mi>1</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=p>[</span><span class=mi>0</span><span class=p>]</span><span class=o>=&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=k>array</span><span class=p>(</span><span class=mi>6</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>      <span class=p>[</span><span class=s2>&#34;file&#34;</span><span class=p>]</span><span class=o>=&gt;</span>
+</span></span><span class=line><span class=cl>      <span class=nx>string</span><span class=p>(</span><span class=mi>47</span><span class=p>)</span> <span class=s2>&#34;/Users/xxx/Codes/example/untitled/User.php&#34;</span>
+</span></span><span class=line><span class=cl>      <span class=p>[</span><span class=s2>&#34;line&#34;</span><span class=p>]</span><span class=o>=&gt;</span>
+</span></span><span class=line><span class=cl>      <span class=nx>int</span><span class=p>(</span><span class=mi>18</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>      <span class=p>[</span><span class=s2>&#34;function&#34;</span><span class=p>]</span><span class=o>=&gt;</span>
+</span></span><span class=line><span class=cl>      <span class=nx>string</span><span class=p>(</span><span class=mi>10</span><span class=p>)</span> <span class=s2>&#34;__toString&#34;</span>
+</span></span><span class=line><span class=cl>      <span class=p>[</span><span class=s2>&#34;class&#34;</span><span class=p>]</span><span class=o>=&gt;</span>
+</span></span><span class=line><span class=cl>      <span class=nx>string</span><span class=p>(</span><span class=mi>3</span><span class=p>)</span> <span class=s2>&#34;Foo&#34;</span>
+</span></span><span class=line><span class=cl>      <span class=p>[</span><span class=s2>&#34;type&#34;</span><span class=p>]</span><span class=o>=&gt;</span>
+</span></span><span class=line><span class=cl>      <span class=nx>string</span><span class=p>(</span><span class=mi>2</span><span class=p>)</span> <span class=s2>&#34;-&gt;&#34;</span>
+</span></span><span class=line><span class=cl>      <span class=p>[</span><span class=s2>&#34;args&#34;</span><span class=p>]</span><span class=o>=&gt;</span>
+</span></span><span class=line><span class=cl>      <span class=k>array</span><span class=p>(</span><span class=mi>0</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>      <span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl>  <span class=p>}</span>
+</span></span><span class=line><span class=cl>  <span class=p>[</span><span class=s2>&#34;previous&#34;</span><span class=o>:</span><span class=s2>&#34;Exception&#34;</span><span class=o>:</span><span class=k>private</span><span class=p>]</span><span class=o>=&gt;</span>
+</span></span><span class=line><span class=cl>  <span class=k>NULL</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span></code></pre></td></tr></table></div></div><h2 id=opcache-预加载>Opcache 预加载</h2><p><strong><code>opcache.preload</code> <a href=https://www.php.net/manual/zh/language.types.string.php target=_blank rel="noopener noreffer"><code>string</code></a></strong>：指定要在服务器启动时期进行编译和缓存的 PHP 脚本文件，这些文件也可能通过 include 或者 opcache_compile_file() 函数来预加载其他文件。所有这些文件中包含的实体，包括函数、类等，在服务器启动的时候就被加载和缓存，对于用户代码来讲是『开箱可用』的。</p><h2 id=一些不推荐>一些不推荐</h2><p><a href=https://www.php.net/manual/zh/migration74.deprecated.php target=_blank rel="noopener noreffer">Deprecated Features</a></p><h2 id=从核心中移除的扩展>从核心中移除的扩展</h2><p><a href=https://www.php.net/manual/zh/migration74.removed-extensions.php target=_blank rel="noopener noreffer">Removed Extensions</a></p></div><div class=post-footer id=post-footer><div class=post-info><div class=post-info-line><div class=post-info-mod><span>更新于 2019-11-29</span></div></div><div class=post-info-line><div class=post-info-md></div><div class=post-info-share><span><a href=javascript:void(0); title="分享到 Twitter" data-sharer=twitter data-url=https://note.nolang.xyz/posts/php-php74-new-features/ data-title="PHP74 新特性" data-hashtags=PHP><i class="fab fa-twitter fa-fw" aria-hidden=true></i></a><a href=javascript:void(0); title="分享到 Facebook" data-sharer=facebook data-url=https://note.nolang.xyz/posts/php-php74-new-features/ data-hashtag=PHP><i class="fab fa-facebook-square fa-fw" aria-hidden=true></i></a><a href=javascript:void(0); title="分享到 Hacker News" data-sharer=hackernews data-url=https://note.nolang.xyz/posts/php-php74-new-features/ data-title="PHP74 新特性"><i class="fab fa-hacker-news fa-fw" aria-hidden=true></i></a><a href=javascript:void(0); title="分享到 Line" data-sharer=line data-url=https://note.nolang.xyz/posts/php-php74-new-features/ data-title="PHP74 新特性"><i data-svg-src=https://cdn.jsdelivr.net/npm/simple-icons@7.3.0/icons/line.svg aria-hidden=true></i></a><a href=javascript:void(0); title="分享到 微博" data-sharer=weibo data-url=https://note.nolang.xyz/posts/php-php74-new-features/ data-title="PHP74 新特性"><i class="fab fa-weibo fa-fw" aria-hidden=true></i></a></span></div></div></div><div class=post-info-more><section class=post-tags><i class="fas fa-tags fa-fw" aria-hidden=true></i>&nbsp;<a href=https://note.nolang.xyz/tags/php/>PHP</a></section><section><span><a href=javascript:void(0); onclick=window.history.back()>返回</a></span>&nbsp;|&nbsp;<span><a href=https://note.nolang.xyz/>主页</a></span></section></div><div class=post-nav><a href=https://note.nolang.xyz/posts/mysql-data-types/ class=prev rel=prev title="MySQL 数据类型"><i class="fas fa-angle-left fa-fw" aria-hidden=true></i>MySQL 数据类型</a>
+<a href=https://note.nolang.xyz/posts/php-some-ingenious-ways/ class=next rel=next title="PHP 中的一些巧妙写法">PHP 中的一些巧妙写法<i class="fas fa-angle-right fa-fw" aria-hidden=true></i></a></div></div></article></div></main><footer class=footer><div class=footer-container><div class=footer-line>由 <a href=https://gohugo.io/ target=_blank rel="noopener noreffer" title="Hugo 0.171.1">Hugo</a> 强力驱动 | 主题 - <a href=https://github.com/dillonzq/LoveIt target=_blank rel="noopener noreffer" title="LoveIt 0.2.11"><i class="far fa-kiss-wink-heart fa-fw" aria-hidden=true></i> LoveIt</a></div><div class=footer-line itemscope itemtype=http://schema.org/CreativeWork><i class="far fa-copyright fa-fw" aria-hidden=true></i><span itemprop=copyrightYear>2018 - 2026</span><span class=author itemprop=copyrightHolder>&nbsp;<a href=https://note.nolang.xyz/ target=_blank></a></span></div></div></footer></div><div id=fixed-buttons><a href=# id=back-to-top class=fixed-button title=回到顶部><i class="fas fa-arrow-up fa-fw" aria-hidden=true></i>
+</a><a href=# id=view-comments class=fixed-button title=查看评论><i class="fas fa-comment fa-fw" aria-hidden=true></i></a></div><script type=text/javascript src=https://cdn.jsdelivr.net/npm/autocomplete.js@0.38.1/dist/autocomplete.min.js></script><script type=text/javascript src=https://cdn.jsdelivr.net/npm/algoliasearch@4.13.1/dist/algoliasearch-lite.umd.min.js></script><script type=text/javascript src=https://cdn.jsdelivr.net/npm/lazysizes@5.3.2/lazysizes.min.js></script><script type=text/javascript src=https://cdn.jsdelivr.net/npm/clipboard@2.0.11/dist/clipboard.min.js></script><script type=text/javascript src=https://cdn.jsdelivr.net/npm/sharer.js@0.5.1/sharer.min.js></script><script type=text/javascript>window.config={code:{copyTitle:"复制到剪贴板",maxShownLines:80},comment:{},search:{algoliaAppID:"MY71JUZ8GH",algoliaIndex:"prod-notes",algoliaSearchKey:"6343a8bc3a547e45d8ea9b9c340842fc",highlightTag:"em",maxResultLength:10,noResultsFound:"没有找到结果",snippetLength:30,type:"algolia"}}</script><script type=text/javascript src=https://note.nolang.xyz/js/theme.min.js></script><script type=text/javascript>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date),gtag("config","G-4TWZ0BV77P",{anonymize_ip:!0})</script><script type=text/javascript src="https://www.googletagmanager.com/gtag/js?id=G-4TWZ0BV77P" async></script></body></html>

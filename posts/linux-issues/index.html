@@ -1,0 +1,104 @@
+<!doctype html><html lang=zh-cn><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noodp"><title>Linux 问题收集 - Jinyun's Notes</title><meta name=Description content="进一寸有进一寸的欢喜，退一步有退一步的从容"><meta property="og:url" content="https://note.nolang.xyz/posts/linux-issues/"><meta property="og:site_name" content="Jinyun's Notes"><meta property="og:title" content="Linux 问题收集"><meta property="og:description" content="安装软件编译问题 在启动 MongoDB 时报 /lib64/libc.so.6: version GLIBC_2.14 not found: 1 2 3 4 5 6 7 8 9 10 11 12 // 升级 glibc 版本到 2.17 # wget http://ftp.gnu.org/gnu/glibc/glibc-2.17.tar.gz # tar xf glibc-2.14.tar.gz # cd glibc-2.14 # mkdir build # ../configure --prefix=/usr --enable-add-ons --with-headers=/usr/include --with-binutils=/usr/bin # make -j 8 # make install // 查看版本 # ldd --version # strings /lib64/libc.so.6 | grep GLIBC_ Ubuntu 23.04 安装不了 PHP 8.2 PHP 8.2 on Ubuntu 22.04 在 Ubuntu 22.04 上安装没什么问题，纯粹记录一下。"><meta property="og:locale" content="zh_CN"><meta property="og:type" content="article"><meta property="article:section" content="posts"><meta property="article:published_time" content="2023-02-01T14:52:45+08:00"><meta property="article:modified_time" content="2023-02-01T14:52:45+08:00"><meta property="article:tag" content="Linux"><meta property="og:see_also" content="https://note.nolang.xyz/posts/linux-ssh-password-free-login/"><meta property="og:see_also" content="https://note.nolang.xyz/posts/linux-go-env/"><meta name=twitter:card content="summary"><meta name=twitter:title content="Linux 问题收集"><meta name=twitter:description content="安装软件编译问题 在启动 MongoDB 时报 /lib64/libc.so.6: version GLIBC_2.14 not found: 1 2 3 4 5 6 7 8 9 10 11 12 // 升级 glibc 版本到 2.17 # wget http://ftp.gnu.org/gnu/glibc/glibc-2.17.tar.gz # tar xf glibc-2.14.tar.gz # cd glibc-2.14 # mkdir build # ../configure --prefix=/usr --enable-add-ons --with-headers=/usr/include --with-binutils=/usr/bin # make -j 8 # make install // 查看版本 # ldd --version # strings /lib64/libc.so.6 | grep GLIBC_ Ubuntu 23.04 安装不了 PHP 8.2 PHP 8.2 on Ubuntu 22.04 在 Ubuntu 22.04 上安装没什么问题，纯粹记录一下。"><meta name=application-name content="进一寸有进一寸的欢喜，退一步有退一步的从容"><meta name=apple-mobile-web-app-title content="进一寸有进一寸的欢喜，退一步有退一步的从容"><meta name=theme-color content="#ffffff"><meta name=msapplication-TileColor content="#da532c"><link rel=icon href=https://inotes.oss-cn-beijing.aliyuncs.com/common/201812/logo.svg><link rel=apple-touch-icon sizes=180x180 href=https://note.nolang.xyz/apple-touch-icon.png><link rel=mask-icon href=https://note.nolang.xyz/safari-pinned-tab.svg color=#5bbad5><link rel=manifest href=https://note.nolang.xyz/site.webmanifest><link rel=canonical href=https://note.nolang.xyz/posts/linux-issues/><link rel=prev href=https://note.nolang.xyz/posts/linux-ssh-password-free-login/><link rel=next href=https://note.nolang.xyz/posts/linux-systemd/><link rel=stylesheet href=https://note.nolang.xyz/css/style.min.css><link rel=preload href=https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.1.1/css/all.min.css as=style onload='this.onload=null,this.rel="stylesheet"'><noscript><link rel=stylesheet href=https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.1.1/css/all.min.css></noscript><link rel=preload href=https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css as=style onload='this.onload=null,this.rel="stylesheet"'><noscript><link rel=stylesheet href=https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css></noscript><script type=application/ld+json>{"@context":"http://schema.org","@type":"BlogPosting","headline":"Linux 问题收集","inLanguage":"zh-cn","mainEntityOfPage":{"@type":"WebPage","@id":"https:\/\/note.nolang.xyz\/posts\/linux-issues\/"},"genre":"posts","keywords":"Linux","wordcount":373,"url":"https:\/\/note.nolang.xyz\/posts\/linux-issues\/","datePublished":"2023-02-01T14:52:45+08:00","dateModified":"2023-02-01T14:52:45+08:00","publisher":{"@type":"Organization","name":""},"author":{"@type":"Person","name":"作者"},"description":""}</script></head><body data-header-desktop=fixed data-header-mobile=auto><script type=text/javascript>(window.localStorage&&localStorage.getItem("theme")?localStorage.getItem("theme")==="dark":"auto"==="auto"?window.matchMedia("(prefers-color-scheme: dark)").matches:"auto"==="dark")&&document.body.setAttribute("theme","dark")</script><div id=mask></div><div class=wrapper><header class=desktop id=header-desktop><div class=header-wrapper><div class=header-title><a href=https://note.nolang.xyz/ title="Jinyun's Notes"><span class=header-title-pre><i class='fa fa-charging-station'></i></span>Jinyun's Notes</a></div><div class=menu><div class=menu-inner><a class=menu-item href=https://note.nolang.xyz/posts/><i class='fa-solid fa-sun'></i> 笔记 </a><a class=menu-item href=https://note.nolang.xyz/tags/><i class='fa-solid fa-tags'></i> 标签 </a><a class=menu-item href=https://note.nolang.xyz/categories/><i class='fa-solid fa-layer-group'></i> 分类 </a><a class=menu-item href=https://note.nolang.xyz/docs/><i class='fa-solid fa-file-word'></i> 文档 </a><a class=menu-item href=https://note.nolang.xyz/links/><i class='fa fa-link'></i> 友链 </a><a class=menu-item href=https://note.nolang.xyz/about/><i class='fa fa-paper-plane'></i> 关于 </a><span class="menu-item delimiter"></span><span class="menu-item search" id=search-desktop>
+<input type=text placeholder="🐶 Enter keyword search..." id=search-input-desktop>
+<a href=javascript:void(0); class="search-button search-toggle" id=search-toggle-desktop title=搜索><i class="fas fa-search fa-fw" aria-hidden=true></i>
+</a><a href=javascript:void(0); class="search-button search-clear" id=search-clear-desktop title=清空><i class="fas fa-times-circle fa-fw" aria-hidden=true></i>
+</a><span class="search-button search-loading" id=search-loading-desktop><i class="fas fa-spinner fa-fw fa-spin" aria-hidden=true></i>
+</span></span><a href=javascript:void(0); class="menu-item theme-switch" title=切换主题><i class="fas fa-adjust fa-fw" aria-hidden=true></i></a></div></div></div></header><header class=mobile id=header-mobile><div class=header-container><div class=header-wrapper><div class=header-title><a href=https://note.nolang.xyz/ title="Jinyun's Notes"><span class=header-title-pre><i class='fa fa-charging-station'></i></span>Jinyun's Notes</a></div><div class=menu-toggle id=menu-toggle-mobile><span></span><span></span><span></span></div></div><div class=menu id=menu-mobile><div class=search-wrapper><div class="search mobile" id=search-mobile><input type=text placeholder="🐶 Enter keyword search..." id=search-input-mobile>
+<a href=javascript:void(0); class="search-button search-toggle" id=search-toggle-mobile title=搜索><i class="fas fa-search fa-fw" aria-hidden=true></i>
+</a><a href=javascript:void(0); class="search-button search-clear" id=search-cancel-mobile title=清空><i class="fas fa-times-circle fa-fw" aria-hidden=true></i>
+</a><span class="search-button search-loading" id=search-loading-mobile><i class="fas fa-spinner fa-fw fa-spin" aria-hidden=true></i></span></div><a href=javascript:void(0); class=search-cancel id=search-cancel-mobile>取消</a></div><a class=menu-item href=https://note.nolang.xyz/posts/ title><i class='fa-solid fa-sun'></i>笔记</a><a class=menu-item href=https://note.nolang.xyz/tags/ title><i class='fa-solid fa-tags'></i>标签</a><a class=menu-item href=https://note.nolang.xyz/categories/ title><i class='fa-solid fa-layer-group'></i>分类</a><a class=menu-item href=https://note.nolang.xyz/docs/ title><i class='fa-solid fa-file-word'></i>文档</a><a class=menu-item href=https://note.nolang.xyz/links/ title><i class='fa fa-link'></i>友链</a><a class=menu-item href=https://note.nolang.xyz/about/ title><i class='fa fa-paper-plane'></i>关于</a><a href=javascript:void(0); class="menu-item theme-switch" title=切换主题>
+<i class="fas fa-adjust fa-fw" aria-hidden=true></i></a></div></div></header><div class="search-dropdown desktop"><div id=search-dropdown-desktop></div></div><div class="search-dropdown mobile"><div id=search-dropdown-mobile></div></div><main class=main><div class=container><div class=toc id=toc-auto><h2 class=toc-title>目录</h2><div class=toc-content id=toc-content-auto></div></div><article class="page single"><h1 class="single-title animate__animated animate__flipInX">Linux 问题收集</h1><div class=post-meta><div class=post-meta-line><span class=post-author><a href=https://note.nolang.xyz/ title=Author rel=author class=author><i class="fas fa-user-circle fa-fw" aria-hidden=true></i>作者</a></span>&nbsp;<span class=post-category>收录于 <a href=https://note.nolang.xyz/categories/linux/><i class="far fa-folder fa-fw" aria-hidden=true></i>Linux</a></span></div><div class=post-meta-line><i class="far fa-calendar-alt fa-fw" aria-hidden=true></i>&nbsp;<time datetime=2023-02-01>2023-02-01</time>&nbsp;<i class="fas fa-pencil-alt fa-fw" aria-hidden=true></i>&nbsp;约 373 字&nbsp;
+<i class="far fa-clock fa-fw" aria-hidden=true></i>&nbsp;预计阅读 1 分钟&nbsp;</div></div><div class="details toc" id=toc-static data-kept><div class="details-summary toc-title"><span>目录</span>
+<span><i class="details-icon fas fa-angle-right" aria-hidden=true></i></span></div><div class="details-content toc-content" id=toc-content-static><nav id=TableOfContents><ul><li><a href=#安装软件编译问题>安装软件编译问题</a></li><li><a href=#ubuntu-2304-安装不了-php-82>Ubuntu 23.04 安装不了 PHP 8.2</a><ul><li><a href=#php-82-on-ubuntu-2204>PHP 8.2 on Ubuntu 22.04</a></li><li><a href=#php-82-on-ubuntu-2304>PHP 8.2 on Ubuntu 23.04</a></li></ul></li></ul></nav></div></div><div class=content id=content><h2 id=安装软件编译问题>安装软件编译问题</h2><ul><li>在启动 MongoDB 时报 <code>/lib64/libc.so.6: version GLIBC_2.14 not found</code>:</li></ul><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>// 升级 glibc 版本到 2.17
+</span></span><span class=line><span class=cl><span class=c1># wget http://ftp.gnu.org/gnu/glibc/glibc-2.17.tar.gz</span>
+</span></span><span class=line><span class=cl><span class=c1># tar xf glibc-2.14.tar.gz</span>
+</span></span><span class=line><span class=cl><span class=c1># cd glibc-2.14</span>
+</span></span><span class=line><span class=cl><span class=c1># mkdir build</span>
+</span></span><span class=line><span class=cl><span class=c1># ../configure --prefix=/usr --enable-add-ons --with-headers=/usr/include --with-binutils=/usr/bin</span>
+</span></span><span class=line><span class=cl><span class=c1># make -j 8</span>
+</span></span><span class=line><span class=cl><span class=c1># make install</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>// 查看版本
+</span></span><span class=line><span class=cl><span class=c1># ldd --version</span>
+</span></span><span class=line><span class=cl><span class=c1># strings /lib64/libc.so.6 | grep GLIBC_</span>
+</span></span></code></pre></td></tr></table></div></div><h2 id=ubuntu-2304-安装不了-php-82>Ubuntu 23.04 安装不了 PHP 8.2</h2><h3 id=php-82-on-ubuntu-2204>PHP 8.2 on Ubuntu 22.04</h3><blockquote><p>在 Ubuntu 22.04 上安装没什么问题，纯粹记录一下。</p></blockquote><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>sudo apt update <span class=o>&amp;&amp;</span> sudo apt -y upgrade
+</span></span><span class=line><span class=cl>sudo apt autoremove
+</span></span><span class=line><span class=cl><span class=o>[</span> -f /var/run/reboot-required <span class=o>]</span> <span class=o>&amp;&amp;</span> sudo reboot -f
+</span></span><span class=line><span class=cl>sudo apt install -y lsb-release gnupg2 ca-certificates apt-transport-https software-properties-common
+</span></span><span class=line><span class=cl>sudo add-apt-repository ppa:ondrej/php
+</span></span><span class=line><span class=cl>sudo apt update
+</span></span><span class=line><span class=cl>sudo apt install php8.2 -y
+</span></span><span class=line><span class=cl>php --version
+</span></span><span class=line><span class=cl>sudo apt install php8.2-<span class=o>{</span>common,bcmath,fpm,xml,mysql,zip,intl,ldap,gd,cli,bz2,curl,mbstring,pgsql,opcache,soap,cgi<span class=o>}</span> -y
+</span></span><span class=line><span class=cl>php -m
+</span></span></code></pre></td></tr></table></div></div><h3 id=php-82-on-ubuntu-2304>PHP 8.2 on Ubuntu 23.04</h3><blockquote><p>但是在 Ubuntu 23.04 上安装 PHP 8.2 就出些问题，原因是 <code>ppa:ondrej/php</code> 还未对 Ubuntu 23.04 做对应的源，所以属于 <strong>临时修改</strong>，以解决安装问题。</p></blockquote><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span><span class=lnt>20
+</span><span class=lnt>21
+</span><span class=lnt>22
+</span><span class=lnt>23
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>sudo apt update <span class=o>&amp;&amp;</span> sudo apt -y upgrade
+</span></span><span class=line><span class=cl>sudo apt autoremove
+</span></span><span class=line><span class=cl><span class=o>[</span> -f /var/run/reboot-required <span class=o>]</span> <span class=o>&amp;&amp;</span> sudo reboot -f
+</span></span><span class=line><span class=cl>sudo apt install -y lsb-release gnupg2 ca-certificates apt-transport-https software-properties-common
+</span></span><span class=line><span class=cl>sudo add-apt-repository ppa:ondrej/php
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c1># change lunar to jammy</span>
+</span></span><span class=line><span class=cl>vim /etc/apt/sources.list.d/ondrej-ubuntu-php-lunar.list
+</span></span><span class=line><span class=cl>deb https://ppa.launchpadcontent.net/ondrej/php/ubuntu/ jammy main
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c1># 如果你需要 intl 扩展，可以从 jammy 仓库下载并手动安装 libicu70_70.1-2_amd64.deb。它没有任何依赖项。</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>touch /etc/apt/preferences.d/ondrejphp
+</span></span><span class=line><span class=cl>vim /etc/apt/preferences.d/ondrejphp
+</span></span><span class=line><span class=cl>Package: libgd3
+</span></span><span class=line><span class=cl>Pin: release <span class=nv>n</span><span class=o>=</span>lunar
+</span></span><span class=line><span class=cl>Pin-Priority: <span class=m>900</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>sudo apt update
+</span></span><span class=line><span class=cl>sudo apt install php8.2 -y
+</span></span><span class=line><span class=cl>php --version
+</span></span><span class=line><span class=cl>sudo apt install php8.2-<span class=o>{</span>common,bcmath,fpm,xml,mysql,zip,intl,ldap,gd,cli,bz2,curl,mbstring,pgsql,opcache,soap,cgi<span class=o>}</span> -y
+</span></span><span class=line><span class=cl>php -m
+</span></span></code></pre></td></tr></table></div></div></div><div class=post-footer id=post-footer><div class=post-info><div class=post-info-line><div class=post-info-mod><span>更新于 2023-02-01</span></div></div><div class=post-info-line><div class=post-info-md></div><div class=post-info-share><span><a href=javascript:void(0); title="分享到 Twitter" data-sharer=twitter data-url=https://note.nolang.xyz/posts/linux-issues/ data-title="Linux 问题收集" data-hashtags=Linux><i class="fab fa-twitter fa-fw" aria-hidden=true></i></a><a href=javascript:void(0); title="分享到 Facebook" data-sharer=facebook data-url=https://note.nolang.xyz/posts/linux-issues/ data-hashtag=Linux><i class="fab fa-facebook-square fa-fw" aria-hidden=true></i></a><a href=javascript:void(0); title="分享到 Hacker News" data-sharer=hackernews data-url=https://note.nolang.xyz/posts/linux-issues/ data-title="Linux 问题收集"><i class="fab fa-hacker-news fa-fw" aria-hidden=true></i></a><a href=javascript:void(0); title="分享到 Line" data-sharer=line data-url=https://note.nolang.xyz/posts/linux-issues/ data-title="Linux 问题收集"><i data-svg-src=https://cdn.jsdelivr.net/npm/simple-icons@7.3.0/icons/line.svg aria-hidden=true></i></a><a href=javascript:void(0); title="分享到 微博" data-sharer=weibo data-url=https://note.nolang.xyz/posts/linux-issues/ data-title="Linux 问题收集"><i class="fab fa-weibo fa-fw" aria-hidden=true></i></a></span></div></div></div><div class=post-info-more><section class=post-tags><i class="fas fa-tags fa-fw" aria-hidden=true></i>&nbsp;<a href=https://note.nolang.xyz/tags/linux/>Linux</a></section><section><span><a href=javascript:void(0); onclick=window.history.back()>返回</a></span>&nbsp;|&nbsp;<span><a href=https://note.nolang.xyz/>主页</a></span></section></div><div class=post-nav><a href=https://note.nolang.xyz/posts/linux-ssh-password-free-login/ class=prev rel=prev title="Linux SSH 免密码登录"><i class="fas fa-angle-left fa-fw" aria-hidden=true></i>Linux SSH 免密码登录</a>
+<a href=https://note.nolang.xyz/posts/linux-systemd/ class=next rel=next title="Linux Systemd">Linux Systemd<i class="fas fa-angle-right fa-fw" aria-hidden=true></i></a></div></div></article></div></main><footer class=footer><div class=footer-container><div class=footer-line>由 <a href=https://gohugo.io/ target=_blank rel="noopener noreffer" title="Hugo 0.171.1">Hugo</a> 强力驱动 | 主题 - <a href=https://github.com/dillonzq/LoveIt target=_blank rel="noopener noreffer" title="LoveIt 0.2.11"><i class="far fa-kiss-wink-heart fa-fw" aria-hidden=true></i> LoveIt</a></div><div class=footer-line itemscope itemtype=http://schema.org/CreativeWork><i class="far fa-copyright fa-fw" aria-hidden=true></i><span itemprop=copyrightYear>2018 - 2026</span><span class=author itemprop=copyrightHolder>&nbsp;<a href=https://note.nolang.xyz/ target=_blank></a></span></div></div></footer></div><div id=fixed-buttons><a href=# id=back-to-top class=fixed-button title=回到顶部><i class="fas fa-arrow-up fa-fw" aria-hidden=true></i>
+</a><a href=# id=view-comments class=fixed-button title=查看评论><i class="fas fa-comment fa-fw" aria-hidden=true></i></a></div><script type=text/javascript src=https://cdn.jsdelivr.net/npm/autocomplete.js@0.38.1/dist/autocomplete.min.js></script><script type=text/javascript src=https://cdn.jsdelivr.net/npm/algoliasearch@4.13.1/dist/algoliasearch-lite.umd.min.js></script><script type=text/javascript src=https://cdn.jsdelivr.net/npm/lazysizes@5.3.2/lazysizes.min.js></script><script type=text/javascript src=https://cdn.jsdelivr.net/npm/clipboard@2.0.11/dist/clipboard.min.js></script><script type=text/javascript src=https://cdn.jsdelivr.net/npm/sharer.js@0.5.1/sharer.min.js></script><script type=text/javascript>window.config={code:{copyTitle:"复制到剪贴板",maxShownLines:80},comment:{},search:{algoliaAppID:"MY71JUZ8GH",algoliaIndex:"prod-notes",algoliaSearchKey:"6343a8bc3a547e45d8ea9b9c340842fc",highlightTag:"em",maxResultLength:10,noResultsFound:"没有找到结果",snippetLength:30,type:"algolia"}}</script><script type=text/javascript src=https://note.nolang.xyz/js/theme.min.js></script><script type=text/javascript>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date),gtag("config","G-4TWZ0BV77P",{anonymize_ip:!0})</script><script type=text/javascript src="https://www.googletagmanager.com/gtag/js?id=G-4TWZ0BV77P" async></script></body></html>
