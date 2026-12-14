@@ -1,0 +1,1 @@
+function c(e){let o=document.querySelector("#comentario comentario-comments");if(!o)return;let n=()=>o.setAttribute("theme",e.isDark?"dark":"light");n(),e.switchThemeEventSet.add(n);let t=document.createElement("script");t.src=e.config.comment.comentario.source,t.defer=!0,document.getElementById("comentario").appendChild(t)}export{c as default};

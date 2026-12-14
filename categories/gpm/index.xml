@@ -1,1 +1,21 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>GPM on Jinyun's Notes</title><link>https://note.nolang.xyz/categories/gpm/</link><description>Recent content in GPM on Jinyun's Notes</description><generator>Hugo</generator><language>zh-CN</language><lastBuildDate>Sat, 15 Oct 2022 21:31:32 +0800</lastBuildDate><atom:link href="https://note.nolang.xyz/categories/gpm/index.xml" rel="self" type="application/rss+xml"/><item><title>Go GPM 模型</title><link>https://note.nolang.xyz/posts/go-gpm-model/</link><pubDate>Sat, 15 Oct 2022 21:31:32 +0800</pubDate><guid>https://note.nolang.xyz/posts/go-gpm-model/</guid><description>&lt;h2 id="基本概念"&gt;基本概念&lt;/h2&gt;&#10;&lt;ul&gt;&#10;&lt;li&gt;普通栈：需要调度的 Goroutine 组成的函数栈，是可增长的栈，因为 Goroutine 可以越开越多；&lt;/li&gt;&#10;&lt;li&gt;线程栈：需要将 Goroutine 放置到线程上的 M 们组成，实质上 M 也是由 Goroutine 生成的，线程栈大小固定（设置了 M 的数量）。所有调度相关的代码，会先切换到该 Goroutine 的栈中再执行。也就是说线程的栈也是用的 G 实现，而不是使用的 OS 的；&lt;/li&gt;&#10;&lt;li&gt;全局队列：该队列存储的 G 将被所有的 M 全局共享，为保证数据竞争问题，需加锁处理；&lt;/li&gt;&#10;&lt;li&gt;本地队列：该队列存储数据资源相同的任务，每个本地队列都会绑定一个 M ，指定其完成任务，没有数据竞争，无需加锁处理，处理速度远高于全局队列；&lt;/li&gt;&#10;&lt;li&gt;上下文切换：&#10;&lt;ul&gt;&#10;&lt;li&gt;对于代码中某个值来说，上下文是指这个值所在的局部（全局）作用域对象；&lt;/li&gt;&#10;&lt;li&gt;对于进程而言，上下文就是进程执行时的环境，具体来说就是各个变量和数据，包括所有的寄存器变量、进程打开的文件、内存（堆栈）信息等；&lt;/li&gt;&#10;&lt;/ul&gt;&#10;&lt;/li&gt;&#10;&lt;li&gt;线程清理：由于每个 P 都需要绑定一个 M 进行任务执行，所以当清理线程的时候，只需要将 P 释放，即解除绑定（M 就没有任务）即可。P 被释放主要由两种情况：&#10;&lt;ul&gt;&#10;&lt;li&gt;主动释放：最典型的例子是，当执行 G 任务时有系统调用，当发生系统调用时 M 会处于阻塞状态。调度器会设置一个超时时间，当超时时会将 P 释放；&lt;/li&gt;&#10;&lt;li&gt;被动释放：如果发生系统调用，有一个专门监控程序，进行扫描当前处于阻塞的 PM 组合。当超过系统程序设置的超时时间，会自动将 P 资源抢走。去执行队列的其它 G 任务；&lt;/li&gt;&#10;&lt;/ul&gt;&#10;&lt;/li&gt;&#10;&lt;/ul&gt;&#10;&lt;h2 id="调度器演进"&gt;调度器演进&lt;/h2&gt;&#10;&lt;p&gt;Go 程序是用户层程序，它本身就是整体运行在一个或多个操作系统线程上的。所以 Goroutine 们要竞争的「CPU」资源就是操作系统线程。因此，调度器的任务就是将 Goroutine 按照一定算法放到不同的操作系统线程中去执行。&lt;/p&gt;</description></item></channel></rss>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title>GPM - 分类 - Jinyun's Notes</title><link>https://note.nolang.xyz/categories/gpm/</link><description>GPM - 分类 - Jinyun's Notes</description><generator>Hugo -- gohugo.io</generator><language>zh-CN</language><lastBuildDate>Sat, 15 Oct 2022 21:31:32 +0800</lastBuildDate><atom:link href="https://note.nolang.xyz/categories/gpm/index.xml" rel="self" type="application/rss+xml"/><item><title>Go GPM 模型</title><link>https://note.nolang.xyz/posts/go-gpm-model/</link><pubDate>Sat, 15 Oct 2022 21:31:32 +0800</pubDate><author>xxxx</author><guid>https://note.nolang.xyz/posts/go-gpm-model/</guid><description><![CDATA[<h2 id="基本概念">基本概念</h2>
+<ul>
+<li>普通栈：需要调度的 Goroutine 组成的函数栈，是可增长的栈，因为 Goroutine 可以越开越多；</li>
+<li>线程栈：需要将 Goroutine 放置到线程上的 M 们组成，实质上 M 也是由 Goroutine 生成的，线程栈大小固定（设置了 M 的数量）。所有调度相关的代码，会先切换到该 Goroutine 的栈中再执行。也就是说线程的栈也是用的 G 实现，而不是使用的 OS 的；</li>
+<li>全局队列：该队列存储的 G 将被所有的 M 全局共享，为保证数据竞争问题，需加锁处理；</li>
+<li>本地队列：该队列存储数据资源相同的任务，每个本地队列都会绑定一个 M ，指定其完成任务，没有数据竞争，无需加锁处理，处理速度远高于全局队列；</li>
+<li>上下文切换：
+<ul>
+<li>对于代码中某个值来说，上下文是指这个值所在的局部（全局）作用域对象；</li>
+<li>对于进程而言，上下文就是进程执行时的环境，具体来说就是各个变量和数据，包括所有的寄存器变量、进程打开的文件、内存（堆栈）信息等；</li>
+</ul>
+</li>
+<li>线程清理：由于每个 P 都需要绑定一个 M 进行任务执行，所以当清理线程的时候，只需要将 P 释放，即解除绑定（M 就没有任务）即可。P 被释放主要由两种情况：
+<ul>
+<li>主动释放：最典型的例子是，当执行 G 任务时有系统调用，当发生系统调用时 M 会处于阻塞状态。调度器会设置一个超时时间，当超时时会将 P 释放；</li>
+<li>被动释放：如果发生系统调用，有一个专门监控程序，进行扫描当前处于阻塞的 PM 组合。当超过系统程序设置的超时时间，会自动将 P 资源抢走。去执行队列的其它 G 任务；</li>
+</ul>
+</li>
+</ul>
+<h2 id="调度器演进">调度器演进</h2>
+<p>Go 程序是用户层程序，它本身就是整体运行在一个或多个操作系统线程上的。所以 Goroutine 们要竞争的「CPU」资源就是操作系统线程。因此，调度器的任务就是将 Goroutine 按照一定算法放到不同的操作系统线程中去执行。</p>]]></description></item></channel></rss>
