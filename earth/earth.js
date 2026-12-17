@@ -42,14 +42,67 @@
     'uniform vec3 uLightDir;',
     'void main() {',
     '  vec3 n = normalize(vN);',
-    '  float diff = smoothstep(-0.15, 0.6, dot(n, uLightDir));',
-    '  vec3 col = texture2D(uTex, vUV).rgb;',
-    '  col *= 0.10 + 0.95 * diff;',
-    '  col += vec3(0.015, 0.03, 0.06) * (1.0 - diff);',
+    '  float ndl = dot(n, uLightDir);',
+    '  float diff = smoothstep(-0.26, 0.42, ndl);',
+    '  vec3 tex = texture2D(uTex, vUV).rgb;',
+    // Contrast/saturation lift keeps land detail crisp in daylight.
+    '  vec3 col = (tex - 0.5) * 1.08 + 0.5;',
+    // Deep, near-black night side with a faint cold ambient.
+    '  col *= 0.05 + 1.05 * diff;',
+    '  col += vec3(0.010, 0.018, 0.042) * (1.0 - diff);',
+    // Subtle warm scatter right at the day/night terminator.
+    '  float t = (ndl - 0.02) / 0.22;',
+    '  float term = exp(-t * t);',
+    '  col += vec3(0.55, 0.27, 0.10) * term * 0.06;',
     '  vec3 viewDir = normalize(uCam - vWorld);',
-    '  float rim = pow(1.0 - max(dot(n, viewDir), 0.0), 2.5);',
-    '  col += vec3(0.25, 0.5, 0.9) * rim * (0.15 + 0.85 * diff);',
+    '  float fres = pow(1.0 - max(dot(n, viewDir), 0.0), 6.0);',
+    '  float lit = smoothstep(-0.25, 0.55, ndl);',
+    // Thin golden atmospheric edge on the sunlit limb; cool on the dark side.
+    '  vec3 rimCol = mix(vec3(0.10, 0.26, 0.55), vec3(1.0, 0.60, 0.28), lit);',
+    '  col += rimCol * fres * (0.10 + 0.40 * lit);',
     '  gl_FragColor = vec4(col, 1.0);',
+    '}'
+  ].join('\n');
+
+  var CLOUD_VERT = [
+    'attribute vec3 aPos;',
+    'attribute vec2 aUV;',
+    'uniform mat4 uMVP;',
+    'uniform mat3 uRot;',
+    'uniform float uScale;',
+    'varying vec2 vUV;',
+    'varying vec3 vN;',
+    'varying vec3 vWorld;',
+    'void main() {',
+    '  vec3 p = uRot * (aPos * uScale);',
+    '  vN = p;',
+    '  vWorld = p;',
+    '  vUV = aUV;',
+    '  gl_Position = uMVP * vec4(p, 1.0);',
+    '}'
+  ].join('\n');
+
+  var CLOUD_FRAG = [
+    'precision mediump float;',
+    'varying vec2 vUV;',
+    'varying vec3 vN;',
+    'varying vec3 vWorld;',
+    'uniform sampler2D uCloud;',
+    'uniform vec3 uCam;',
+    'uniform vec3 uLightDir;',
+    'uniform float uOpacity;',
+    'void main() {',
+    '  vec4 c = texture2D(uCloud, vUV);',
+    '  float alpha = c.a * uOpacity;',
+    '  if (alpha < 0.012) discard;',
+    '  vec3 n = normalize(vN);',
+    '  float ndl = dot(n, uLightDir);',
+    '  float diff = smoothstep(-0.24, 0.5, ndl);',
+    '  vec3 col = mix(vec3(0.018, 0.035, 0.085), vec3(0.99, 0.98, 0.96), 0.05 + 1.02 * diff);',
+    '  vec3 viewDir = normalize(uCam - vWorld);',
+    '  float limb = pow(1.0 - max(dot(n, viewDir), 0.0), 3.0);',
+    '  col += vec3(0.95, 0.50, 0.20) * limb * smoothstep(-0.15, 0.5, ndl) * 0.18;',
+    '  gl_FragColor = vec4(col, alpha);',
     '}'
   ].join('\n');
 
@@ -68,16 +121,27 @@
     'uniform float uAspect;',
     'uniform float uRadius;',
     'uniform vec2 uLightScreen;',
-    'uniform vec3 uColor;',
+    'uniform vec3 uColorWarm;',
+    'uniform vec3 uColorCool;',
     'void main() {',
     '  vec2 p = vec2(vP.x * uAspect, vP.y);',
     '  float d = length(p);',
-    '  float outer = 1.0 - smoothstep(uRadius, uRadius * 1.32, d);',
-    '  float core = smoothstep(uRadius * 0.9, uRadius * 0.995, d);',
-    '  float halo = pow(outer * core, 2.2);',
-    '  float side = clamp(dot(normalize(p + vec2(1e-5)), uLightScreen) * 0.5 + 0.5, 0.0, 1.0);',
-    '  float strength = halo * (0.25 + 0.75 * side) * 0.7;',
-    '  gl_FragColor = vec4(uColor * strength, strength);',
+    '  float r = uRadius;',
+    '  vec2 dir = normalize(p + vec2(1e-5));',
+    '  float sun = clamp(dot(dir, uLightScreen) * 0.5 + 0.5, 0.0, 1.0);',
+    '  sun = pow(sun, 1.35);',
+    // Soft bright limb line.
+    '  float limb = exp(-abs(d - r) / (r * 0.045));',
+    // Broad warm blooms outside the silhouette.
+    '  float outD = max(d - r, 0.0);',
+    '  float bloomNear = exp(-outD / (r * 0.30));',
+    '  float bloomWide = exp(-outD / (r * 0.95));',
+    '  float outside = smoothstep(r * 0.985, r * 1.01, d);',
+    '  float glow = limb * 0.85 + outside * (bloomNear * 0.60 + bloomWide * 0.42);',
+    // Sun-side is warm gold; the far limb keeps a faint cool blue.
+    '  vec3 col = mix(uColorCool, uColorWarm, sun);',
+    '  float strength = glow * mix(0.20, 1.0, sun) * 0.9;',
+    '  gl_FragColor = vec4(col * strength, strength);',
     '}'
   ].join('\n');
 
@@ -219,8 +283,9 @@
     }
 
     var program = createProgram(gl, VERT, FRAG);
+    var cloudProgram = createProgram(gl, CLOUD_VERT, CLOUD_FRAG);
     var haloProgram = createProgram(gl, HALO_VERT, HALO_FRAG);
-    if (!program || !haloProgram) {
+    if (!program || !cloudProgram || !haloProgram) {
       root.classList.add('is-fallback');
       return;
     }
@@ -233,11 +298,22 @@
     var uTex = gl.getUniformLocation(program, 'uTex');
     var uLightDir = gl.getUniformLocation(program, 'uLightDir');
 
+    var cPos = gl.getAttribLocation(cloudProgram, 'aPos');
+    var cUV = gl.getAttribLocation(cloudProgram, 'aUV');
+    var cMVP = gl.getUniformLocation(cloudProgram, 'uMVP');
+    var cRot = gl.getUniformLocation(cloudProgram, 'uRot');
+    var cScale = gl.getUniformLocation(cloudProgram, 'uScale');
+    var cCam = gl.getUniformLocation(cloudProgram, 'uCam');
+    var cLight = gl.getUniformLocation(cloudProgram, 'uLightDir');
+    var cTex = gl.getUniformLocation(cloudProgram, 'uCloud');
+    var cOpacity = gl.getUniformLocation(cloudProgram, 'uOpacity');
+
     var aQuad = gl.getAttribLocation(haloProgram, 'aQuad');
     var uHaloAspect = gl.getUniformLocation(haloProgram, 'uAspect');
     var uHaloRadius = gl.getUniformLocation(haloProgram, 'uRadius');
     var uHaloLight = gl.getUniformLocation(haloProgram, 'uLightScreen');
-    var uHaloColor = gl.getUniformLocation(haloProgram, 'uColor');
+    var uHaloWarm = gl.getUniformLocation(haloProgram, 'uColorWarm');
+    var uHaloCool = gl.getUniformLocation(haloProgram, 'uColorCool');
 
     // Sun fixed in world space, upper-left of the camera; the rotating
     // earth carries surface features through the day/night terminator.
@@ -270,11 +346,25 @@
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
 
+    var cloudTexture = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, cloudTexture);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE,
+      new Uint8Array([0, 0, 0, 0]));
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+
     var textureReady = false;
-    var image = new Image();
-    image.decoding = 'async';
-    image.onload = function () {
-      gl.bindTexture(gl.TEXTURE_2D, texture);
+    var cloudReady = false;
+
+    var anisoExt = gl.getExtension('EXT_texture_filter_anisotropic') ||
+      gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic');
+    var maxAniso = anisoExt
+      ? gl.getParameter(anisoExt.MAX_TEXTURE_MAX_ANISOTROPY_EXT)
+      : 1;
+
+    function uploadTo(target, image, onDone) {
+      gl.bindTexture(gl.TEXTURE_2D, target);
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
       var pot = isPowerOfTwo(image.width) && isPowerOfTwo(image.height);
@@ -282,21 +372,73 @@
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER,
         pot ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      var aniso = gl.getExtension('EXT_texture_filter_anisotropic') ||
-        gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic');
-      if (aniso) {
-        var maxAniso = gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT);
-        gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT,
-          Math.min(8, maxAniso));
+      if (anisoExt) {
+        gl.texParameterf(gl.TEXTURE_2D, anisoExt.TEXTURE_MAX_ANISOTROPY_EXT,
+          Math.min(maxAniso, 16));
       }
+      if (onDone) onDone();
+      requestFrame();
+    }
+
+    function loadImage(url, onLoad, onError) {
+      if (!url) {
+        if (onError) onError();
+        return;
+      }
+      var img = new Image();
+      img.decoding = 'async';
+      img.onload = function () { onLoad(img); };
+      img.onerror = function () { if (onError) onError(); };
+      img.src = url;
+    }
+
+    // Pick the tier by the device pixels the globe actually occupies:
+    // high-DPR wide viewports get the 4K map, phones get the 2K map.
+    var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    var saveData = conn && conn.saveData;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var cssWidth = root.clientWidth || 800;
+    // Retina desktop/tablet viewports resolve the globe to ~1100+ device
+    // px, where the 4K map pays off; phones stay on the lighter 2K map.
+    var wantHD = !saveData && dpr >= 1.5 && cssWidth >= 560;
+
+    var sdUrl = root.dataset.textureSd || root.dataset.texture || '';
+    var hdUrl = root.dataset.textureHd || '';
+    var cloudUrl = root.dataset.cloud || '';
+
+    function onEarthUploaded() {
       textureReady = true;
       root.classList.add('is-ready');
-      requestFrame();
-    };
-    image.onerror = function () {
-      root.classList.add('is-fallback');
-    };
-    image.src = root.dataset.texture || '';
+    }
+
+    // Paint the SD map immediately, then swap in HD when it is ready.
+    loadImage(sdUrl, function (img) {
+      uploadTo(texture, img, onEarthUploaded);
+    }, function () {
+      if (hdUrl && hdUrl !== sdUrl) {
+        loadImage(hdUrl, function (img) {
+          uploadTo(texture, img, function () {
+            textureReady = true;
+            root.classList.add('is-ready');
+          });
+        }, function () { root.classList.add('is-fallback'); });
+      } else {
+        root.classList.add('is-fallback');
+      }
+    });
+    if (wantHD && hdUrl && hdUrl !== sdUrl) {
+      loadImage(hdUrl, function (img) {
+        uploadTo(texture, img, function () {
+          textureReady = true;
+          root.classList.add('is-ready');
+        });
+      });
+    }
+
+    // Cloud shell loads independently and never blocks the earth.
+    loadImage(cloudUrl, function (img) {
+      uploadTo(cloudTexture, img, function () { cloudReady = true; });
+    });
 
     var initialYaw = parseFloat(root.dataset.yaw);
     if (!isFinite(initialYaw)) initialYaw = -0.26;
@@ -306,6 +448,7 @@
 
     var state = {
       yaw: initialYaw,
+      cloudYaw: 0,
       pitch: 0.12,
       zoom: initialZoom,
       velocity: 0,
@@ -374,6 +517,41 @@
 
       gl.drawElements(gl.TRIANGLES, indexCount, gl.UNSIGNED_SHORT, 0);
 
+      // Cloud shell: a slightly larger sphere with its own drift.
+      if (cloudReady) {
+        var cloudRot = rotation(state.yaw + state.cloudYaw, state.pitch);
+        var cloudModel = toMat4(cloudRot);
+        cloudModel[14] = -camZ;
+        var cloudMvp = multiply4(projection, cloudModel);
+
+        gl.useProgram(cloudProgram);
+        gl.bindBuffer(gl.ARRAY_BUFFER, posBuffer);
+        gl.enableVertexAttribArray(cPos);
+        gl.vertexAttribPointer(cPos, 3, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ARRAY_BUFFER, uvBuffer);
+        gl.enableVertexAttribArray(cUV);
+        gl.vertexAttribPointer(cUV, 2, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuffer);
+
+        gl.uniformMatrix4fv(cMVP, false, cloudMvp);
+        gl.uniformMatrix3fv(cRot, false, cloudRot);
+        gl.uniform1f(cScale, 1.014);
+        gl.uniform3f(cCam, 0, 0, camZ);
+        gl.uniform3f(cLight, LIGHT_DIR[0], LIGHT_DIR[1], LIGHT_DIR[2]);
+        gl.uniform1f(cOpacity, 0.92);
+
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindTexture(gl.TEXTURE_2D, cloudTexture);
+        gl.uniform1i(cTex, 1);
+
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+        gl.depthMask(false);
+        gl.drawElements(gl.TRIANGLES, indexCount, gl.UNSIGNED_SHORT, 0);
+        gl.depthMask(true);
+        gl.disable(gl.BLEND);
+      }
+
       // Atmospheric halo around the silhouette (screen-space additive pass).
       var projectedRadius = Math.tan(Math.asin(1 / camZ)) / Math.tan(FOV / 2);
       gl.disable(gl.DEPTH_TEST);
@@ -386,7 +564,8 @@
       gl.uniform1f(uHaloAspect, width / height);
       gl.uniform1f(uHaloRadius, projectedRadius);
       gl.uniform2f(uHaloLight, LIGHT_SCREEN[0], LIGHT_SCREEN[1]);
-      gl.uniform3f(uHaloColor, 0.24, 0.47, 0.92);
+      gl.uniform3f(uHaloWarm, 1.0, 0.58, 0.26);
+      gl.uniform3f(uHaloCool, 0.22, 0.42, 0.85);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       gl.disable(gl.BLEND);
       gl.enable(gl.DEPTH_TEST);
@@ -408,6 +587,7 @@
         }
         if (state.auto) {
           state.yaw += SPIN_SPEED * dt;
+          state.cloudYaw += 0.018 * dt; // clouds drift a touch faster
           animating = true;
         }
       }
