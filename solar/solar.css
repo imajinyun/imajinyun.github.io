@@ -1,0 +1,141 @@
+/* Solar system — styles for the `solar` shortcode. */
+
+.solar-hero {
+  --solar-height: clamp(360px, 60vw, 520px);
+  position: relative;
+  height: var(--solar-height);
+  margin: 1.2rem 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #0d1524;
+  background-image: radial-gradient(120% 100% at 50% 45%, #1a2439 0%, #121c2e 55%, #0d1524 100%);
+  box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.10);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+
+.solar-hero.is-ready .solar-canvas {
+  cursor: grab;
+}
+
+.solar-hero.is-ready .solar-canvas:active {
+  cursor: grabbing;
+}
+
+.solar-hero.is-ready:focus-visible {
+  box-shadow:
+    inset 0 0 0 1px rgba(96, 165, 250, 0.6),
+    0 0 0 3px rgba(96, 165, 250, 0.25);
+}
+
+.solar-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.solar-hero.is-ready .solar-canvas {
+  opacity: 1;
+}
+
+.solar-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--solar-fallback-image, none) center / contain no-repeat;
+}
+
+.solar-hero.is-ready .solar-fallback,
+.solar-hero:not(.is-ready) .solar-hint,
+.solar-hero:not(.is-ready) .solar-controls {
+  display: none;
+}
+
+.solar-fallback svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.solar-hint {
+  position: absolute;
+  left: 14px;
+  bottom: 13px;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: rgba(203, 213, 225, 0.55);
+  pointer-events: none;
+}
+
+.solar-controls {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 6px;
+}
+
+.solar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(15, 23, 42, 0.45);
+  color: rgba(226, 232, 240, 0.85);
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.solar-btn:hover {
+  background: rgba(30, 41, 59, 0.7);
+  border-color: rgba(148, 163, 184, 0.4);
+}
+
+.solar-btn:focus-visible {
+  outline: 2px solid rgba(96, 165, 250, 0.7);
+  outline-offset: 2px;
+}
+
+.solar-btn svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+.solar-btn .icon-play {
+  display: none;
+}
+
+.solar-hero.is-paused .solar-btn[data-solar-action="toggle"] .icon-pause {
+  display: none;
+}
+
+.solar-hero.is-paused .solar-btn[data-solar-action="toggle"] .icon-play {
+  display: block;
+}
+
+@media (max-width: 575px) {
+  .solar-hint {
+    display: none;
+  }
+
+  .solar-controls {
+    right: 10px;
+    bottom: 10px;
+  }
+}
