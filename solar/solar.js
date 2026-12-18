@@ -265,10 +265,11 @@ var RING_FRAG = [
 
 var GLOW_VERT = [
   'attribute vec2 aQuad;',
+  'uniform float uSunDepth;',
   'varying vec2 vP;',
   'void main() {',
   '  vP = aQuad;',
-  '  gl_Position = vec4(aQuad, 0.0, 1.0);',
+  '  gl_Position = vec4(aQuad, uSunDepth, 1.0);',
   '}'
 ].join('\n');
 
@@ -341,7 +342,7 @@ function sunPosition(t, out) {
   return out;
 }
 
-function init(root) {
+function init(root, savedState) {
   var canvas = root.querySelector('.solar-canvas');
   if (!canvas) return;
 
@@ -376,7 +377,7 @@ function init(root) {
   var sun = locate(gl, sunProgram, ['aPos'], ['uModel', 'uVP', 'uTime', 'uCamPos']);
   var ring = locate(gl, ringProgram, ['aPos', 'aUV'],
     ['uModel', 'uVP', 'uRing', 'uSunPos', 'uPlanetPos', 'uPlanetRadius']);
-  var glow = locate(gl, glowProgram, ['aQuad'], ['uAspect', 'uCenter', 'uRadius']);
+  var glow = locate(gl, glowProgram, ['aQuad'], ['uAspect', 'uCenter', 'uRadius', 'uSunDepth']);
 
   var aniso = getAnisotropy(gl);
   var textureBase = root.dataset.textures || '';
@@ -433,6 +434,8 @@ function init(root) {
   var ringTexture = createTexture(gl, [0, 0, 0, 0]);
   var ringReady = false;
   var texturesLoading = false;
+  var listeners = new AbortController();
+  var listenerOptions = { signal: listeners.signal };
 
   // Maps are fetched the first time the scene scrolls into view.
   function loadTextures() {
@@ -440,13 +443,13 @@ function init(root) {
     texturesLoading = true;
     planets.forEach(function (p) {
       loadImage(textureBase + p.name + '.webp', function (img) {
-        if (gl.isContextLost()) return;
+        if (listeners.signal.aborted || gl.isContextLost()) return;
         uploadTexture(gl, p.texture, img, aniso);
         requestFrame();
       });
     });
     loadImage(textureBase + 'saturn-ring.webp', function (img) {
-      if (gl.isContextLost()) return;
+      if (listeners.signal.aborted || gl.isContextLost()) return;
       uploadTexture(gl, ringTexture, img, aniso);
       ringReady = true;
       requestFrame();
@@ -461,7 +464,7 @@ function init(root) {
   if (!isFinite(initialZoom)) initialZoom = 1;
   initialZoom = clamp(initialZoom, ZOOM_MIN, ZOOM_MAX);
 
-  var state = {
+  var state = savedState || {
     yaw: initialYaw,
     pitch: clamp(initialPitch, -PITCH_LIMIT, PITCH_LIMIT),
     zoom: initialZoom,
@@ -476,11 +479,11 @@ function init(root) {
     target: sunPosition(0, [0, 0, 0])
   };
 
-  var visible = !('IntersectionObserver' in window);
+  var visible = false;
   var frameId = null;
   var lastFrame = null;
   var ready = false;
-  var sunPos = state.target.slice();
+  var sunPos = sunPosition(state.simTime, [0, 0, 0]);
 
   function resize() {
     var dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
@@ -508,7 +511,8 @@ function init(root) {
 
   // Planet position relative to the camera target (the smoothed sun position).
   function planetRel(p, sunRel) {
-    var a = p.phase + (2 * Math.PI * state.simTime) / (p.period * EARTH_YEAR);
+    // Prograde motion is counterclockwise when viewed from the north (+Y).
+    var a = p.phase - (2 * Math.PI * state.simTime) / (p.period * EARTH_YEAR);
     var x = Math.cos(a);
     var z = Math.sin(a);
     var m = p.orbitModel;
@@ -599,8 +603,7 @@ function init(root) {
     gl.uniform3fv(planet.u.uSunPos, sunRel);
     planets.forEach(function (p) {
       var rel = planetRel(p, sunRel);
-      // Increasing orbital phase turns from +X towards +Z, around -Y.
-      var spinAngle = (-2 * Math.PI * state.simTime) / (SPIN_PERIOD * p.spin);
+      var spinAngle = (2 * Math.PI * state.simTime) / (SPIN_PERIOD * p.spin);
       gl.bindTexture(gl.TEXTURE_2D, p.texture);
       gl.uniformMatrix4fv(planet.u.uModel, false, planetModel(p, rel, spinAngle));
       gl.drawElements(gl.TRIANGLES, indexCount, gl.UNSIGNED_SHORT, 0);
@@ -646,31 +649,30 @@ function init(root) {
       gl.uniformMatrix4fv(orbit.u.uMVP, false, multiply(orbitVP, p.orbitModel));
       gl.drawArrays(gl.LINE_LOOP, 0, ORBIT_SEGMENTS);
     });
-    gl.depthMask(true);
-
-    // Corona: screen-space additive bloom centred on the projected sun.
+    // Draw the corona at the sun's depth so foreground planets occlude it.
     var sunScreen = project(vp, sunRel, width, height);
     if (sunScreen.w > 0) {
       var distToSun = Math.hypot(eye[0] - sunRel[0], eye[1] - sunRel[1], eye[2] - sunRel[2]);
-      gl.disable(gl.DEPTH_TEST);
       gl.blendFunc(gl.ONE, gl.ONE);
       gl.useProgram(glowProgram);
       gl.bindBuffer(gl.ARRAY_BUFFER, quadBuffer);
       gl.enableVertexAttribArray(glow.a.aQuad);
       gl.vertexAttribPointer(glow.a.aQuad, 2, gl.FLOAT, false, 0, 0);
+      gl.uniform1f(glow.u.uSunDepth, sunScreen.z);
       gl.uniform1f(glow.u.uAspect, aspect);
       gl.uniform2f(glow.u.uCenter,
         (sunScreen.x / width * 2 - 1) * aspect, 1 - sunScreen.y / height * 2);
       gl.uniform1f(glow.u.uRadius,
         Math.tan(Math.asin(Math.min(1, SUN_RADIUS / distToSun))) / Math.tan(FOV / 2));
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      gl.disable(gl.BLEND);
-      gl.enable(gl.DEPTH_TEST);
     }
+    gl.disable(gl.BLEND);
+    gl.depthMask(true);
 
     if (!ready) {
       ready = true;
       root.tabIndex = 0;
+      root.classList.remove('is-fallback');
       root.classList.add('is-ready');
     }
   }
@@ -740,8 +742,11 @@ function init(root) {
   }
 
   function zoomBy(factor) {
-    state.zoom = clamp(state.zoom * factor, ZOOM_MIN, ZOOM_MAX);
+    var zoom = clamp(state.zoom * factor, ZOOM_MIN, ZOOM_MAX);
+    if (zoom === state.zoom) return false;
+    state.zoom = zoom;
     requestFrame();
+    return true;
   }
 
   function pointerDistance() {
@@ -768,7 +773,7 @@ function init(root) {
     } else {
       state.pinchDistance = pointerDistance();
     }
-  });
+  }, listenerOptions);
 
   canvas.addEventListener('pointermove', function (event) {
     var point = state.pointers.get(event.pointerId);
@@ -799,7 +804,7 @@ function init(root) {
     state.lastY = event.clientY;
     state.lastTime = now;
     requestFrame();
-  });
+  }, listenerOptions);
 
   function endPointer(event) {
     if (!state.pointers.delete(event.pointerId)) return;
@@ -814,15 +819,14 @@ function init(root) {
     requestFrame();
   }
 
-  canvas.addEventListener('pointerup', endPointer);
-  canvas.addEventListener('pointercancel', endPointer);
-  canvas.addEventListener('lostpointercapture', endPointer);
+  canvas.addEventListener('pointerup', endPointer, listenerOptions);
+  canvas.addEventListener('pointercancel', endPointer, listenerOptions);
+  canvas.addEventListener('lostpointercapture', endPointer, listenerOptions);
 
   canvas.addEventListener('wheel', function (event) {
-    event.preventDefault();
     var delta = event.deltaMode === 1 ? event.deltaY * 20 : event.deltaY;
-    zoomBy(Math.exp(-delta * 0.0012));
-  }, { passive: false });
+    if (zoomBy(Math.exp(-delta * 0.0012))) event.preventDefault();
+  }, { passive: false, signal: listeners.signal });
 
   root.addEventListener('keydown', function (event) {
     if (!ready || event.target !== root) return;
@@ -862,7 +866,7 @@ function init(root) {
       event.preventDefault();
       requestFrame();
     }
-  });
+  }, listenerOptions);
 
   root.querySelectorAll('[data-solar-action]').forEach(function (button) {
     button.addEventListener('click', function () {
@@ -878,36 +882,33 @@ function init(root) {
         resetView();
       }
       requestFrame();
-    });
+    }, listenerOptions);
   });
 
   updateToggleButton();
 
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      visible = entries[entries.length - 1].isIntersecting;
-      if (visible) {
-        loadTextures();
-        requestFrame();
-      } else {
-        stopFrames();
-      }
-    }, { threshold: 0.05 }).observe(root);
-  } else {
-    loadTextures();
+  function setVisible(value) {
+    if (visible === value) return;
+    visible = value;
+    if (visible) {
+      loadTextures();
+      requestFrame();
+    } else {
+      stopFrames();
+    }
   }
 
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) stopFrames();
     else requestFrame();
-  });
+  }, listenerOptions);
 
+  var resizeObserver;
   if ('ResizeObserver' in window) {
-    new ResizeObserver(function () {
-      requestFrame();
-    }).observe(canvas);
+    resizeObserver = new ResizeObserver(requestFrame);
+    resizeObserver.observe(canvas);
   } else {
-    window.addEventListener('resize', requestFrame);
+    window.addEventListener('resize', requestFrame, listenerOptions);
   }
 
   canvas.addEventListener('webglcontextlost', function () {
@@ -916,13 +917,72 @@ function init(root) {
     root.removeAttribute('tabindex');
     root.classList.remove('is-ready');
     root.classList.add('is-fallback');
-  });
+  }, listenerOptions);
 
-  requestFrame();
+  function release() {
+    setVisible(false);
+    listeners.abort();
+    if (resizeObserver) resizeObserver.disconnect();
+    root.removeAttribute('tabindex');
+    root.classList.remove('is-ready');
+    state.pointers.clear();
+    state.pinchDistance = 0;
+    state.velocity = 0;
+    // A deliberately lost context belongs to this canvas. Revisit on a fresh canvas.
+    var ext = gl.getExtension('WEBGL_lose_context');
+    if (ext && !gl.isContextLost()) ext.loseContext();
+    canvas.replaceWith(canvas.cloneNode(false));
+    return state;
+  }
+
+  return { setVisible: setVisible, release: release };
 }
 
 function boot() {
-  document.querySelectorAll('.solar-hero').forEach(init);
+  var roots = document.querySelectorAll('.solar-hero');
+  var scenes = new Map();
+  var savedStates = new WeakMap();
+  var idleRoot = null;
+
+  function update(root, visible) {
+    var scene = scenes.get(root);
+    if (!scene) {
+      if (!visible || root.classList.contains('is-fallback')) return;
+      scene = init(root, savedStates.get(root));
+      if (!scene) return;
+      scenes.set(root, scene);
+      savedStates.delete(root);
+    }
+    scene.setVisible(visible);
+    if (visible) {
+      if (idleRoot === root) idleRoot = null;
+    } else if (idleRoot !== root) {
+      // Keep one offscreen scene warm for scrolling back across an edge.
+      if (idleRoot) {
+        savedStates.set(idleRoot, scenes.get(idleRoot).release());
+        scenes.delete(idleRoot);
+      }
+      idleRoot = root;
+    }
+  }
+
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { update(entry.target, entry.isIntersecting); });
+    });
+    roots.forEach(function (root) { observer.observe(root); });
+  } else {
+    function checkBounds() {
+      roots.forEach(function (root) {
+        var box = root.getBoundingClientRect();
+        update(root, box.width > 0 && box.height > 0 && box.bottom > 0 &&
+          box.right > 0 && box.top < window.innerHeight && box.left < window.innerWidth);
+      });
+    }
+    document.addEventListener('scroll', checkBounds, { capture: true, passive: true });
+    window.addEventListener('resize', checkBounds);
+    checkBounds();
+  }
 }
 
 if (document.readyState === 'loading') {
