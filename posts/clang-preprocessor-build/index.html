@@ -397,7 +397,7 @@
 <button type=button class="copy link-like" title=复制到剪贴板 aria-label=复制到剪贴板 data-copied=成功 data-copy-failed=失败><svg class="icon" viewBox="0 0 448 512" fill="currentColor" width="1.25em" height="1em" aria-hidden="true"><path d="M384 336H192c-8.8.0-16-7.2-16-16V64c0-8.8 7.2-16 16-16h133.5c4.2.0 8.3 1.7 11.3 4.7l58.5 58.5c3 3 4.7 7.1 4.7 11.3V320c0 8.8-7.2 16-16 16zM192 384h192c35.3.0 64-28.7 64-64V122.5c0-17-6.7-33.3-18.7-45.3L370.7 18.7C358.7 6.7 342.5.0 325.5.0H192c-35.3.0-64 28.7-64 64v256c0 35.3 28.7 64 64 64zM64 128c-35.3.0-64 28.7-64 64V448c0 35.3 28.7 64 64 64h192c35.3.0 64-28.7 64-64v-16h-48v16c0 8.8-7.2 16-16 16H64c-8.8.0-16-7.2-16-16V192c0-8.8 7.2-16 16-16h16v-48H64z"/></svg></button><span class=copy-status role=status></span></div><div class=highlight><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>$ make
 </span></span><span class=line><span class=cl>clang -Iinclude -std<span class=o>=</span>c17 -Wall -Wextra -Wpedantic -O2 -g -MMD -MP -c src/main.c -o src/main.o
 </span></span><span class=line><span class=cl>clang -Iinclude -std<span class=o>=</span>c17 -Wall -Wextra -Wpedantic -O2 -g -MMD -MP -c src/math_utils.c -o src/math_utils.o
-</span></span><span class=line><span class=cl>clang  src/main.o src/math_utils.o -o app 
+</span></span><span class=line><span class=cl>clang  src/main.o src/math_utils.o -o app
 </span></span><span class=line><span class=cl>
 </span></span><span class=line><span class=cl>$ ./app
 </span></span><span class=line><span class=cl>version: 1.0.0
@@ -413,7 +413,7 @@
 </span></span></span><span class=line><span class=cl><span class=s1>$ touch include/math_utils.h &amp;&amp; make
 </span></span></span><span class=line><span class=cl><span class=s1>clang -Iinclude -std=c17 -Wall -Wextra -Wpedantic -O2 -g -MMD -MP -c src/main.c -o src/main.o
 </span></span></span><span class=line><span class=cl><span class=s1>clang -Iinclude -std=c17 -Wall -Wextra -Wpedantic -O2 -g -MMD -MP -c src/math_utils.c -o src/math_utils.o
-</span></span></span><span class=line><span class=cl><span class=s1>clang  src/main.o src/math_utils.o -o app 
+</span></span></span><span class=line><span class=cl><span class=s1>clang  src/main.o src/math_utils.o -o app
 </span></span></span><span class=line><span class=cl><span class=s1>
 </span></span></span><span class=line><span class=cl><span class=s1># .d 文件中记录了头文件依赖，第二行是 -MP 生成的空目标
 </span></span></span><span class=line><span class=cl><span class=s1>$ grep &#39;</span>include/math_utils.h<span class=err>&#39;</span> src/math_utils.d
