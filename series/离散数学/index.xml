@@ -1,0 +1,15 @@
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+    <channel>
+        <title>离散数学 - series - Jinyun&#39;s Notes</title>
+        <link>http://localhost:1313/series/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A6/</link>
+        <description>离散数学 - series - Jinyun&#39;s Notes</description>
+        <generator>Hugo -- gohugo.io</generator><language>zh-CN</language><lastBuildDate>Thu, 03 Dec 2026 11:32:50 &#43;0800</lastBuildDate><atom:link href="http://localhost:1313/series/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A6/index.xml" rel="self" type="application/rss+xml" /><item>
+    <title>DiscreteMath 命题与命题公式</title>
+    <link>http://localhost:1313/posts/discrete-mathematics-propositional-logic/</link>
+    <pubDate>Thu, 03 Dec 2026 11:32:50 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>http://localhost:1313/posts/discrete-mathematics-propositional-logic/</guid>
+    <description><![CDATA[<p>命题逻辑是离散数学形式化推理的起点。本书的数理逻辑部分包括<strong>命题演算</strong>与<strong>谓词演算</strong>，本章讨论命题演算。教材第 1 章（建议 10 学时）从命题与五个基本联结词出发，介绍命题符号化、合式公式、真值表、公式分类、等值演算与蕴涵式、常用命题定律与推理定律，最后讨论联结词完备集以及用与非、或非表示基本联结词的方法。等值演算是后续范式、谓词逻辑和证明题的基础，建议结合真值表反复练习。</p>]]></description>
+</item>
+</channel>
+</rss>

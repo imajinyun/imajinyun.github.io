@@ -1,0 +1,15 @@
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+    <channel>
+        <title>自考专升本 - series - Jinyun&#39;s Notes</title>
+        <link>http://localhost:1313/series/%E8%87%AA%E8%80%83%E4%B8%93%E5%8D%87%E6%9C%AC/</link>
+        <description>自考专升本 - series - Jinyun&#39;s Notes</description>
+        <generator>Hugo -- gohugo.io</generator><language>zh-CN</language><lastBuildDate>Tue, 01 Dec 2026 11:32:50 &#43;0800</lastBuildDate><atom:link href="http://localhost:1313/series/%E8%87%AA%E8%80%83%E4%B8%93%E5%8D%87%E6%9C%AC/index.xml" rel="self" type="application/rss+xml" /><item>
+    <title>离散数学备考指南</title>
+    <link>http://localhost:1313/posts/discrete-mathematics-guide/</link>
+    <pubDate>Tue, 01 Dec 2026 11:32:50 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>http://localhost:1313/posts/discrete-mathematics-guide/</guid>
+    <description><![CDATA[<p>自考专升本《离散数学》（课程代码 02324）覆盖数理逻辑、集合论、代数系统、图论四大板块共 9 章。本文作为系列开篇，先梳理考试概况、九章知识地图、建议复习顺序、三阶段复习法与考场策略，方便在通读教材前建立整体框架。</p>]]></description>
+</item>
+</channel>
+</rss>
