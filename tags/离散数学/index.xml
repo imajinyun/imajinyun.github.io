@@ -1,15 +1,87 @@
 <rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
     <channel>
         <title>离散数学 - 标签 - Jinyun&#39;s Notes</title>
-        <link>http://localhost:1313/tags/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A6/</link>
+        <link>https://note.nolang.xyz/tags/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A6/</link>
         <description>离散数学 - 标签 - Jinyun&#39;s Notes</description>
-        <generator>Hugo -- gohugo.io</generator><language>zh-CN</language><lastBuildDate>Thu, 03 Dec 2026 11:32:50 &#43;0800</lastBuildDate><atom:link href="http://localhost:1313/tags/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A6/index.xml" rel="self" type="application/rss+xml" /><item>
-    <title>DiscreteMath 命题与命题公式</title>
-    <link>http://localhost:1313/posts/discrete-mathematics-propositional-logic/</link>
-    <pubDate>Thu, 03 Dec 2026 11:32:50 &#43;0800</pubDate>
+        <generator>Hugo -- gohugo.io</generator><language>zh-CN</language><lastBuildDate>Wed, 23 Dec 2026 08:00:00 &#43;0800</lastBuildDate><atom:link href="https://note.nolang.xyz/tags/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A6/index.xml" rel="self" type="application/rss+xml" /><item>
+    <title>Discrete Mathematics 命题逻辑的推理理论习题</title>
+    <link>https://note.nolang.xyz/posts/discrete-mathematics-inference-exercises/</link>
+    <pubDate>Wed, 23 Dec 2026 08:00:00 &#43;0800</pubDate>
     <author>Jinyun</author>
-    <guid>http://localhost:1313/posts/discrete-mathematics-propositional-logic/</guid>
-    <description><![CDATA[<p>命题逻辑是离散数学形式化推理的起点。本书的数理逻辑部分包括<strong>命题演算</strong>与<strong>谓词演算</strong>，本章讨论命题演算。教材第 1 章（建议 10 学时）从命题与五个基本联结词出发，介绍命题符号化、合式公式、真值表、公式分类、等值演算与蕴涵式、常用命题定律与推理定律，最后讨论联结词完备集以及用与非、或非表示基本联结词的方法。等值演算是后续范式、谓词逻辑和证明题的基础，建议结合真值表反复练习。</p>]]></description>
+    <guid>https://note.nolang.xyz/posts/discrete-mathematics-inference-exercises/</guid>
+    <description><![CDATA[<p>本文整理教材《离散数学》第 2 章「命题逻辑的推理理论」的课后习题（第 51～52 页），按单项选择题、填空题、简答题、证明题四类，以 Q &amp; A 的形式给出题目与解答。题号与教材保持一致；对应的知识点讲解见 <a href="https://note.nolang.xyz/posts/discrete-mathematics-inference/" target="_blank" rel="noopener noreferrer ">命题逻辑的推理理论</a>。</p>]]></description>
+</item>
+<item>
+    <title>Discrete Mathematics 命题与命题公式习题</title>
+    <link>https://note.nolang.xyz/posts/discrete-mathematics-propositional-logic-exercises/</link>
+    <pubDate>Mon, 21 Dec 2026 21:50:00 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/discrete-mathematics-propositional-logic-exercises/</guid>
+    <description><![CDATA[<p>本文整理教材《离散数学》第 1 章「命题与命题公式」的课后习题（第 33～36 页），按单项选择题、填空题、简答题、证明题四类，以 Q &amp; A 的形式给出题目与解答。题号与教材保持一致，真值用 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi mathvariant="normal">/</mi><mi>F</mi></mrow><annotation encoding="application/x-tex">T/F</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span></span></span></span> 表示；对应的知识点讲解见 <a href="https://note.nolang.xyz/posts/discrete-mathematics-propositional-logic/" target="_blank" rel="noopener noreferrer ">命题与命题公式</a>。</p>]]></description>
+</item>
+<item>
+    <title>Discrete Mathematics 离散数学速查与答题模板</title>
+    <link>https://note.nolang.xyz/posts/discrete-mathematics-review/</link>
+    <pubDate>Mon, 21 Dec 2026 11:32:50 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/discrete-mathematics-review/</guid>
+    <description><![CDATA[<p>考前做题时，求主范式要固定变元顺序，求传递闭包要选对矩阵乘法，判断哈密顿图要分清必要条件和充分条件。这份速查按九章内容整理常用公式、24 条易错点和证明题的书写步骤。</p>]]></description>
+</item>
+<item>
+    <title>Discrete Mathematics 图的应用</title>
+    <link>https://note.nolang.xyz/posts/discrete-mathematics-graph-applications/</link>
+    <pubDate>Sun, 20 Dec 2026 11:32:50 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/discrete-mathematics-graph-applications/</guid>
+    <description><![CDATA[<p>在掌握图的基本概念之后，本章讨论几类重要的图及其应用。内容包括欧拉图与哈密顿图的判别条件、平面图与欧拉公式、库拉托夫斯基定理、树、有根树与二叉树的遍历和表达式表示，以及生成树与最小生成树的 Prim、Kruskal 算法。这一章计算题和证明题较多，需要熟练掌握各类判别条件。</p>]]></description>
+</item>
+<item>
+    <title>Discrete Mathematics 图</title>
+    <link>https://note.nolang.xyz/posts/discrete-mathematics-graphs/</link>
+    <pubDate>Sat, 19 Dec 2026 11:32:50 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/discrete-mathematics-graphs/</guid>
+    <description><![CDATA[<p>图论用顶点和边描述离散对象之间的关联。本章介绍无向图、有向图、简单图、完全图、子图与顶点度等基本概念，握手定理及其推论，通路、回路与连通性，邻接矩阵的性质与通路计数，以及图的同构。掌握握手定理和邻接矩阵的计算是学习图论应用的前提。</p>]]></description>
+</item>
+<item>
+    <title>Discrete Mathematics 格与布尔代数</title>
+    <link>https://note.nolang.xyz/posts/discrete-mathematics-lattices-boolean-algebra/</link>
+    <pubDate>Wed, 16 Dec 2026 11:32:50 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/discrete-mathematics-lattices-boolean-algebra/</guid>
+    <description><![CDATA[<p>格是带有两个二元运算的特殊偏序集，布尔代数则是带有补运算的有补分配格。本章介绍格的偏序定义与代数定义、有界格与有补格、分配格的判别与 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">M_3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mn>5</mn></msub></mrow><annotation encoding="application/x-tex">N_5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">5</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 反例，以及布尔代数的基本性质、典型模型和判别步骤。</p>]]></description>
+</item>
+<item>
+    <title>Discrete Mathematics 代数系统的一般概念</title>
+    <link>https://note.nolang.xyz/posts/discrete-mathematics-algebraic-systems/</link>
+    <pubDate>Mon, 14 Dec 2026 11:32:50 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/discrete-mathematics-algebraic-systems/</guid>
+    <description><![CDATA[<p>代数系统研究集合上运算的性质与结构。本章从封闭性、交换律、结合律、分配律、吸收律、幺元、零元和逆元等基本概念出发，依次介绍半群、独异点、群与子群、环、整环和域的定义、判定方法与典型例子，并总结证明某结构是整环或域时的固定步骤。</p>]]></description>
+</item>
+<item>
+    <title>Discrete Mathematics 关系与函数</title>
+    <link>https://note.nolang.xyz/posts/discrete-mathematics-relations-functions/</link>
+    <pubDate>Wed, 09 Dec 2026 11:32:50 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/discrete-mathematics-relations-functions/</guid>
+    <description><![CDATA[<p>关系与函数把集合论推广到元素之间的联系和映射。本章介绍二元关系的表示方法、五种基本性质、逆关系、复合关系、关系幂与三种闭包，等价关系与划分、偏序关系与哈斯图，以及函数的分类、复合函数和反函数。关系性质的判别、闭包计算和哈斯图绘制是本章的核心题型。</p>]]></description>
+</item>
+<item>
+    <title>Discrete Mathematics 集合</title>
+    <link>https://note.nolang.xyz/posts/discrete-mathematics-sets/</link>
+    <pubDate>Sun, 06 Dec 2026 11:32:50 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/discrete-mathematics-sets/</guid>
+    <description><![CDATA[<p>集合是离散数学描述对象与关系的基本工具。本章整理集合、子集、幂集、基数等基本概念，集合的并、交、差、补与对称差运算及常用恒等式，有序对与笛卡尔积的定义和性质，容斥原理与有限集合计数，以及用双向包含证明集合相等的标准写法。</p>]]></description>
+</item>
+<item>
+    <title>Discrete Mathematics 谓词逻辑</title>
+    <link>https://note.nolang.xyz/posts/discrete-mathematics-predicate-logic/</link>
+    <pubDate>Sat, 05 Dec 2026 11:32:50 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/discrete-mathematics-predicate-logic/</guid>
+    <description><![CDATA[<p>命题逻辑无法刻画命题内部的个体与关系，谓词逻辑通过个体词、谓词和量词把自然语言命题进一步形式化。本章介绍个体词、谓词与量词的基本概念，谓词公式与命题符号化模板，解释与公式分类，常用量词等值式，前束范式的化简步骤，以及四条量词规则和谓词推理的基本策略。</p>]]></description>
 </item>
 </channel>
 </rss>
