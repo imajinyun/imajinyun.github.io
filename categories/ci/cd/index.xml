@@ -1,1 +1,63 @@
-<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title>CI/CD - 分类 - Jinyun's Notes</title><link>https://note.nolang.xyz/categories/ci/cd/</link><description>CI/CD - 分类 - Jinyun's Notes</description><generator>Hugo -- gohugo.io</generator><language>zh-CN</language><lastBuildDate>Sun, 30 Oct 2022 10:26:15 +0800</lastBuildDate><atom:link href="https://note.nolang.xyz/categories/ci/cd/index.xml" rel="self" type="application/rss+xml"/><item><title>平台工程与内部开发者平台（IDP）实践</title><link>https://note.nolang.xyz/posts/platform-engineering-idp/</link><pubDate>Sun, 30 Oct 2022 10:26:15 +0800</pubDate><author>Jinyun</author><guid>https://note.nolang.xyz/posts/platform-engineering-idp/</guid><description>&lt;p>当组织从几个单体应用发展到几十个微服务、多个团队和多个环境时，每个团队都自己维护一套 CI/CD、部署脚本、监控配置和安全扫描，重复劳动会迅速吞噬交付效率。平台工程（Platform Engineering）把这些共性能力做成自助服务，让开发者通过「黄金路径（Golden Path）」快速创建、构建、部署和运维服务；内部开发者平台（Internal Developer Platform，IDP）是这些能力的统一入口。本文介绍平台工程的原则、黄金路径和门户设计、Backstage 示例、运营模式与反模式。&lt;/p></description></item><item><title>回滚、发布治理、变更审批与故障应急</title><link>https://note.nolang.xyz/posts/release-governance-rollback/</link><pubDate>Sat, 29 Oct 2022 14:41:08 +0800</pubDate><author>Jinyun</author><guid>https://note.nolang.xyz/posts/release-governance-rollback/</guid><description>&lt;p>发布流水线能快速把变更送上线，但真正决定交付质量的，是变更出问题时能否在几分钟内恢复、变更过程是否可追溯、事故之后团队能否把经验转化为系统改进。本文讨论回滚设计、发布治理与变更审批的平衡、SLO 与故障应急流程，并给出可执行的回滚 runbook 和 GitHub Actions 回滚工作流示例。&lt;/p></description></item><item><title>部署流水线：环境晋级、蓝绿/金丝雀与 GitOps 交接</title><link>https://note.nolang.xyz/posts/deployment-pipeline/</link><pubDate>Thu, 27 Oct 2022 09:58:22 +0800</pubDate><author>Jinyun</author><guid>https://note.nolang.xyz/posts/deployment-pipeline/</guid><description>&lt;p>CI 负责把代码变成经过验证的制品，部署流水线负责把这个制品安全地送进测试、预发和生产环境。环境如何晋级、使用滚动/蓝绿/金丝雀还是特性开关、数据库迁移如何兼容、CI 与 GitOps 如何分工，决定了发布是「提心吊胆的运维事件」还是「日常的小步操作」。本文围绕部署流水线的设计，结合 GitHub Environments、Argo Rollouts 和 Argo CD 给出可落地的示例。&lt;/p></description></item><item><title>供应链安全：SBOM、Sigstore 签名、SLSA 与 OIDC 身份联合</title><link>https://note.nolang.xyz/posts/supply-chain-security/</link><pubDate>Wed, 26 Oct 2022 15:33:51 +0800</pubDate><author>Jinyun</author><guid>https://note.nolang.xyz/posts/supply-chain-security/</guid><description>&lt;p>软件供应链攻击的目标不是直接入侵生产服务器，而是污染你信任的源码、依赖、构建系统或制品：SolarWinds 事件篡改了构建产物，Log4Shell 让无数应用通过传递依赖中招，Codecov 脚本和 npm 包投毒则说明「下载并执行」本身就是风险。供应链安全的核心是把「我信任这个名字」变成「我能验证这个制品的身份、来源和内容」。本文介绍 OIDC 身份联合、SBOM、Sigstore/cosign 签名、SLSA 来源证明，以及如何在发布流水线和部署阶段落地验证。&lt;/p></description></item><item><title>代码安全：SAST、SCA、Secret 扫描与容器/IaC 扫描</title><link>https://note.nolang.xyz/posts/devsecops-scanning/</link><pubDate>Mon, 24 Oct 2022 16:04:17 +0800</pubDate><author>Jinyun</author><guid>https://note.nolang.xyz/posts/devsecops-scanning/</guid><description>&lt;p>把安全扫描放在发布前最后一步，通常会得到两个结果：大量阻塞发布的漏洞和开发团队的绕过习惯。DevSecOps 的做法是把安全检查拆成小而快的自动化步骤，嵌入开发、构建、制品和部署流程，并对发现的问题做分级、修复时限和可审计的例外管理。本文介绍 SAST、SCA、Secret 扫描、容器扫描和 IaC 扫描的工具与实践。&lt;/p></description></item><item><title>自动化测试与质量门禁</title><link>https://note.nolang.xyz/posts/testing-quality-gates/</link><pubDate>Sat, 22 Oct 2022 11:12:44 +0800</pubDate><author>Jinyun</author><guid>https://note.nolang.xyz/posts/testing-quality-gates/</guid><description>&lt;p>自动化测试是 CI/CD 的反馈核心：没有可靠的测试，流水线只是一个快速发布缺陷的传送带；有了测试但执行缓慢、结果不稳定，团队同样会绕过门禁。本文讨论单元、集成、契约和端到端测试的分层策略，覆盖率与质量门禁的设计，flaky 测试治理，以及一个包含 PostgreSQL 集成测试和 E2E 的 GitHub Actions 完整示例。&lt;/p></description></item><item><title>制品管理：OCI 镜像、版本策略与制品仓库</title><link>https://note.nolang.xyz/posts/artifact-management/</link><pubDate>Thu, 20 Oct 2022 14:06:38 +0800</pubDate><author>Jinyun</author><guid>https://note.nolang.xyz/posts/artifact-management/</guid><description>&lt;p>流水线的终点不是「日志显示成功」，而是产生一个可验证、可追溯、可重复部署的制品。容器镜像、二进制包、Helm Chart、SBOM 和签名都属于制品管理的范畴：它们需要稳定的版本号、不可变的存储、合理的保留策略和严格的访问控制。本文介绍 OCI 镜像的 tag/digest、语义化版本、制品仓库选型、多架构构建与 GitHub Container Registry 实践。&lt;/p></description></item><item><title>构建加速：依赖缓存、分层构建与 Bazel 远端缓存</title><link>https://note.nolang.xyz/posts/build-acceleration/</link><pubDate>Wed, 19 Oct 2022 10:28:53 +0800</pubDate><author>Jinyun</author><guid>https://note.nolang.xyz/posts/build-acceleration/</guid><description>&lt;p>CI 流水线变慢之后，开发者会开始绕过它：跳过测试、本地手动构建、把大变更攒到发布前一次合并。构建加速的目标不是让缓存「看起来命中」，而是缩短从提交到可靠反馈的时间，同时保持构建可复现、缓存可信。本文从依赖缓存、Docker 分层构建和 BuildKit 讲到 Bazel 远端缓存与流水线级并行，并给出可落地的配置示例。&lt;/p></description></item><item><title>GitLab CI 与 Runner：对比、自托管与安全加固</title><link>https://note.nolang.xyz/posts/gitlab-ci-runners/</link><pubDate>Mon, 17 Oct 2022 15:18:26 +0800</pubDate><author>Jinyun</author><guid>https://note.nolang.xyz/posts/gitlab-ci-runners/</guid><description>&lt;p>GitLab CI/CD 是 GitLab 内置的流水线系统，使用仓库根目录的 &lt;code>.gitlab-ci.yml&lt;/code> 描述 pipeline、stage、job 和 Runner。和 GitHub Actions 相比，GitLab 更强调一体化的自托管平台：代码托管、CI/CD、制品仓库、环境与安全扫描在同一个应用中。本文以 2022 年 10 月的 GitLab 15.4 为基线，介绍核心语法、与 GitHub Actions 的对比、自托管 Runner 的部署与安全加固。&lt;/p></description></item><item><title>GitHub Actions 进阶：matrix、reusable workflow、composite action 与缓存</title><link>https://note.nolang.xyz/posts/github-actions-advanced/</link><pubDate>Sat, 15 Oct 2022 10:47:31 +0800</pubDate><author>Jinyun</author><guid>https://note.nolang.xyz/posts/github-actions-advanced/</guid><description>&lt;p>当仓库里有多个语言版本、多个操作系统或多个子项目时，单个 job 的工作流很快会变得重复且缓慢。GitHub Actions 提供了矩阵策略、缓存、制品、可复用工作流和复合 Action 等机制来复用与加速流水线。本文介绍这些进阶能力的写法、适用边界和安全注意事项，并给出可以直接放进 &lt;code>.github/workflows&lt;/code> 的示例。&lt;/p></description></item></channel></rss>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+    <channel>
+        <title>CI/CD - 分类 - Jinyun&#39;s Notes</title>
+        <link>https://note.nolang.xyz/categories/ci/cd/</link>
+        <description>CI/CD - 分类 - Jinyun&#39;s Notes</description>
+        <generator>Hugo -- gohugo.io</generator><language>zh-CN</language><lastBuildDate>Sun, 30 Oct 2022 10:26:15 &#43;0800</lastBuildDate><atom:link href="https://note.nolang.xyz/categories/ci/cd/index.xml" rel="self" type="application/rss+xml" /><item>
+    <title>平台工程与内部开发者平台（IDP）实践</title>
+    <link>https://note.nolang.xyz/posts/platform-engineering-idp/</link>
+    <pubDate>Sun, 30 Oct 2022 10:26:15 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/platform-engineering-idp/</guid>
+    <description><![CDATA[<p>当组织从几个单体应用发展到几十个微服务、多个团队和多个环境时，每个团队都自己维护一套 CI/CD、部署脚本、监控配置和安全扫描，重复劳动会迅速吞噬交付效率。平台工程（Platform Engineering）把这些共性能力做成自助服务，让开发者通过「黄金路径（Golden Path）」快速创建、构建、部署和运维服务；内部开发者平台（Internal Developer Platform，IDP）是这些能力的统一入口。本文介绍平台工程的原则、黄金路径和门户设计、Backstage 示例、运营模式与反模式。</p>]]></description>
+</item>
+<item>
+    <title>回滚、发布治理、变更审批与故障应急</title>
+    <link>https://note.nolang.xyz/posts/release-governance-rollback/</link>
+    <pubDate>Sat, 29 Oct 2022 14:41:08 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/release-governance-rollback/</guid>
+    <description><![CDATA[<p>发布流水线能快速把变更送上线，但真正决定交付质量的，是变更出问题时能否在几分钟内恢复、变更过程是否可追溯、事故之后团队能否把经验转化为系统改进。本文讨论回滚设计、发布治理与变更审批的平衡、SLO 与故障应急流程，并给出可执行的回滚 runbook 和 GitHub Actions 回滚工作流示例。</p>]]></description>
+</item>
+<item>
+    <title>供应链安全：SBOM、Sigstore 签名、SLSA 与 OIDC 身份联合</title>
+    <link>https://note.nolang.xyz/posts/supply-chain-security/</link>
+    <pubDate>Wed, 26 Oct 2022 15:33:51 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/supply-chain-security/</guid>
+    <description><![CDATA[<p>软件供应链攻击的目标不是直接入侵生产服务器，而是污染你信任的源码、依赖、构建系统或制品：SolarWinds 事件篡改了构建产物，Log4Shell 让无数应用通过传递依赖中招，Codecov 脚本和 npm 包投毒则说明「下载并执行」本身就是风险。供应链安全的核心是把「我信任这个名字」变成「我能验证这个制品的身份、来源和内容」。本文介绍 OIDC 身份联合、SBOM、Sigstore/cosign 签名、SLSA 来源证明，以及如何在发布流水线和部署阶段落地验证。</p>]]></description>
+</item>
+<item>
+    <title>自动化测试与质量门禁</title>
+    <link>https://note.nolang.xyz/posts/testing-quality-gates/</link>
+    <pubDate>Sat, 22 Oct 2022 11:12:44 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/testing-quality-gates/</guid>
+    <description><![CDATA[<p>自动化测试是 CI/CD 的反馈核心：没有可靠的测试，流水线只是一个快速发布缺陷的传送带；有了测试但执行缓慢、结果不稳定，团队同样会绕过门禁。本文讨论单元、集成、契约和端到端测试的分层策略，覆盖率与质量门禁的设计，flaky 测试治理，以及一个包含 PostgreSQL 集成测试和 E2E 的 GitHub Actions 完整示例。</p>]]></description>
+</item>
+<item>
+    <title>GitLab CI 与 Runner：对比、自托管与安全加固</title>
+    <link>https://note.nolang.xyz/posts/gitlab-ci-runners/</link>
+    <pubDate>Mon, 17 Oct 2022 15:18:26 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/gitlab-ci-runners/</guid>
+    <description><![CDATA[<p>GitLab CI/CD 是 GitLab 内置的流水线系统，使用仓库根目录的 <code>.gitlab-ci.yml</code> 描述 pipeline、stage、job 和 Runner。和 GitHub Actions 相比，GitLab 更强调一体化的自托管平台：代码托管、CI/CD、制品仓库、环境与安全扫描在同一个应用中。本文以 2022 年 10 月的 GitLab 15.4 为基线，介绍核心语法、与 GitHub Actions 的对比、自托管 Runner 的部署与安全加固。</p>]]></description>
+</item>
+<item>
+    <title>CI &amp; CD GitHub Actions 进阶：matrix、reusable workflow、composite action 与缓存</title>
+    <link>https://note.nolang.xyz/posts/github-actions-advanced/</link>
+    <pubDate>Sat, 15 Oct 2022 10:47:31 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/github-actions-advanced/</guid>
+    <description><![CDATA[<p>当仓库里有多个语言版本、多个操作系统或多个子项目时，单个 job 的工作流很快会变得重复且缓慢。GitHub Actions 提供了矩阵策略、缓存、制品、可复用工作流和复合 Action 等机制来复用与加速流水线。本文介绍这些进阶能力的写法、适用边界和安全注意事项，并给出可以直接放进 <code>.github/workflows</code> 的示例。</p>]]></description>
+</item>
+<item>
+    <title>GitHub Actions 核心：workflow、job、step、表达式与上下文</title>
+    <link>https://note.nolang.xyz/posts/github-actions-core/</link>
+    <pubDate>Thu, 13 Oct 2022 14:22:09 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/github-actions-core/</guid>
+    <description><![CDATA[<p>GitHub Actions 是 GitHub 原生的 CI/CD 平台：把 YAML 工作流放在仓库的 <code>.github/workflows</code> 目录中，由 GitHub 事件触发，在托管或自托管 Runner 上执行。本文从 workflow、job、step、runner、action 五个核心对象讲起，覆盖触发事件、权限模型、上下文与表达式、环境变量、步骤输出和常见安全陷阱，帮助你写出清晰、可维护的工作流。</p>]]></description>
+</item>
+</channel>
+</rss>
