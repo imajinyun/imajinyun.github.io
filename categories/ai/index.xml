@@ -1,0 +1,23 @@
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+    <channel>
+        <title>AI - 分类 - Jinyun&#39;s Notes</title>
+        <link>https://note.nolang.xyz/categories/ai/</link>
+        <description>AI - 分类 - Jinyun&#39;s Notes</description>
+        <generator>Hugo -- gohugo.io</generator><language>zh-CN</language><lastBuildDate>Sat, 26 Dec 2026 10:30:00 &#43;0800</lastBuildDate><atom:link href="https://note.nolang.xyz/categories/ai/index.xml" rel="self" type="application/rss+xml" /><item>
+    <title>Transformer 架构与注意力机制</title>
+    <link>https://note.nolang.xyz/posts/llm-transformer/</link>
+    <pubDate>Sat, 26 Dec 2026 10:30:00 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/llm-transformer/</guid>
+    <description><![CDATA[<p>上一篇从概率角度解释了语言模型的目标：给定上下文预测下一个 token。本文进入模型内部，回答三个问题：为什么自注意力能够替代 RNN 的循环结构；Q、K、V、缩放点积、多头、因果 mask、位置编码、残差和 LayerNorm 如何组合成一个 Transformer Block；一个最小的 Decoder-only GPT 如何从零训练并生成文本。文中先用 PyTorch 实现并训练一个 2.8 万参数的 mini GPT，再用 TypeScript 对同一组权重做注意力数值对齐，最后给出参数量、FLOPs 和 KV Cache 的估算方法。</p>]]></description>
+</item>
+<item>
+    <title>LLM 全景与数学基础</title>
+    <link>https://note.nolang.xyz/posts/llm-foundations/</link>
+    <pubDate>Sat, 26 Dec 2026 10:00:00 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/llm-foundations/</guid>
+    <description><![CDATA[<p>大语言模型（Large Language Model，LLM）看起来像在「理解」文本，但它的训练目标非常朴素：给定前文，预测下一个 token 的概率分布。Prompt、RAG、Agent、微调和推理优化，都是围绕这个条件概率模型做文章。本文作为「LLM 从入门到进阶」系列的第一篇，先建立四个最小数学概念：语言模型的链式分解、交叉熵与困惑度、Embedding 表示、梯度下降；然后给出从 N-gram 到 Transformer 的演进地图，以及预训练、SFT 和对齐三阶段的全景。文中所有示例都提供 Python 与 TypeScript 双栈实现，并在同一语料上交叉验证输出。</p>]]></description>
+</item>
+</channel>
+</rss>
