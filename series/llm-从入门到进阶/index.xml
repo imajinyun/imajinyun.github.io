@@ -3,13 +3,56 @@
         <title>LLM 从入门到进阶 - series - Jinyun&#39;s Notes</title>
         <link>https://note.nolang.xyz/series/llm-%E4%BB%8E%E5%85%A5%E9%97%A8%E5%88%B0%E8%BF%9B%E9%98%B6/</link>
         <description>LLM 从入门到进阶 - series - Jinyun&#39;s Notes</description>
-        <generator>Hugo -- gohugo.io</generator><language>zh-CN</language><lastBuildDate>Sat, 26 Dec 2026 10:30:00 &#43;0800</lastBuildDate><atom:link href="https://note.nolang.xyz/series/llm-%E4%BB%8E%E5%85%A5%E9%97%A8%E5%88%B0%E8%BF%9B%E9%98%B6/index.xml" rel="self" type="application/rss+xml" /><item>
+        <generator>Hugo -- gohugo.io</generator><language>zh-CN</language><lastBuildDate>Sun, 27 Dec 2026 10:00:00 &#43;0800</lastBuildDate><atom:link href="https://note.nolang.xyz/series/llm-%E4%BB%8E%E5%85%A5%E9%97%A8%E5%88%B0%E8%BF%9B%E9%98%B6/index.xml" rel="self" type="application/rss+xml" /><item>
+    <title>Prompt 工程与上下文工程</title>
+    <link>https://note.nolang.xyz/posts/llm-prompt-context-engineering/</link>
+    <pubDate>Sun, 27 Dec 2026 10:00:00 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/llm-prompt-context-engineering/</guid>
+    <description><![CDATA[<p>模型选型决定能力上限，Prompt 和上下文决定能力下限。同一个模型，指令写得含糊会答非所问，示例选得不好会学到错误格式，检索片段塞得太满会淹没关键信息，工具输出里混入的恶意指令还可能诱导模型越权操作。Prompt 工程关注如何把任务、约束、示例和输出格式说清楚；上下文工程关注模型在有限窗口里看到哪些信息、按什么顺序排列、各占多少预算、哪些内容不可信。两者在真实系统里是一体的：Prompt 是上下文的组织方式，上下文是 Prompt 的数据来源。</p>
+<p>本文从 Prompt 的分层结构、Few-shot 示例工程、结构化输出、上下文预算与压缩、长对话记忆、RAG 上下文注入、提示注入防护、输出护栏和评测版本管理展开，最后用 Python 和 TypeScript 实现一个上下文预算分配器，以及一个提示注入检测与输出校验器，两种语言输出逐行一致。</p>]]></description>
+</item>
+<item>
+    <title>主流模型家族与选型</title>
+    <link>https://note.nolang.xyz/posts/llm-model-families/</link>
+    <pubDate>Sat, 26 Dec 2026 14:00:00 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/llm-model-families/</guid>
+    <description><![CDATA[<p>前五篇分别讲清了 LLM 的数学目标、分词、Transformer 结构、训练对齐和推理机制。走到落地环节，第一个问题往往不是「怎么写 Prompt」，而是「选哪个模型」：同样是 7B、70B 或闭源 API，不同家族在架构、训练数据、上下文长度、工具调用、许可证、价格和延迟上差异很大。选错模型，后面的 Prompt 工程、RAG 和微调都在为错误的基础设施买单。</p>
+<p>本文从架构谱系出发，梳理 OpenAI GPT、Anthropic Claude、Google Gemini、Meta Llama、阿里 Qwen、DeepSeek、Mistral 等主流家族的技术定位，再讨论评测基准、开源许可证、成本与延迟模型、选型流程和多模型路由。最后用 Python 和 TypeScript 实现一个多维度选型评分器，以及一个 API、自部署 TCO 与级联路由的成本模拟器，两种语言输出逐行一致。</p>
+<p>模型版本、价格、上下文长度和许可证变化很快，文中的型号和数值只用于说明技术路线与计算方法，实际选型请以各厂商官方文档、模型卡和法务意见为准。</p>]]></description>
+</item>
+<item>
+    <title>推理与解码：KV Cache、采样策略与推理优化</title>
+    <link>https://note.nolang.xyz/posts/llm-inference-decoding/</link>
+    <pubDate>Sat, 26 Dec 2026 13:00:00 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/llm-inference-decoding/</guid>
+    <description><![CDATA[<p>训练完成之后，模型并不会直接输出一段文本，而是每一步只给出下一个 token 的概率分布，再由解码策略选出一个 token 拼回上下文，循环往复。这个过程里有两个性能特征完全不同的阶段：prefill 并行处理整段 prompt，decode 每次只生成一个 token；KV Cache 决定了长上下文和高并发能撑多少，采样策略决定了输出是稳定还是发散，投机解码和连续批处理则决定了服务吞吐和延迟。本文从一次请求的生命周期讲起，拆解 prefill 与 decode、KV Cache、PagedAttention、temperature、top-k、top-p、beam search、结构化输出和投机解码，最后用 Python 和 TypeScript 分别验证 KV Cache 增量解码的数值等价性，以及采样、投机解码和 KV 容量的计算。</p>]]></description>
+</item>
+<item>
+    <title>训练与对齐：预训练、SFT、RLHF 与 DPO</title>
+    <link>https://note.nolang.xyz/posts/llm-training-alignment/</link>
+    <pubDate>Sat, 26 Dec 2026 12:00:00 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/llm-training-alignment/</guid>
+    <description><![CDATA[<p>前几篇从概率目标、分词和 Transformer 结构解释了模型如何表示文本、如何预测下一个 token。但一个随机初始化的网络不会自动成为可用的助手，它需要经历预训练、监督微调和偏好对齐三个阶段。本文回答四个问题：预训练到底在优化什么，Scaling Laws 如何指导参数量与数据量的分配；SFT 为什么通常只在回答部分计算 loss，chat template 和 loss mask 如何配合；奖励模型如何把人类偏好变成标量，PPO 为什么需要 KL 约束；DPO 如何从同一个目标推导出来并消掉显式奖励模型。最后用 Python 和 TypeScript 分别实现 SFT loss mask、Bradley-Terry 损失、PPO 裁剪目标和 DPO 更新，并交叉验证数值。</p>]]></description>
+</item>
+<item>
+    <title>Tokenizer 与文本表示</title>
+    <link>https://note.nolang.xyz/posts/llm-tokenizer/</link>
+    <pubDate>Sat, 26 Dec 2026 11:00:00 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/llm-tokenizer/</guid>
+    <description><![CDATA[<p>上一篇从概率角度解释了语言模型的目标：给定上下文预测下一个 token。但模型并不直接读取字符串，它看到的是一串整数 ID；Tokenizer 负责把原始文本切成 token 并映射成 ID。分词方式直接决定了序列长度、上下文窗口占用、推理成本和多语言表现，也决定了模型能否正确处理中文、代码、数字和特殊控制符。本文从字符、词、子词三种粒度讲起，拆解 BPE、WordPiece、Unigram/SentencePiece 的训练与编码过程，讨论特殊 token 与 chat template，最后用 Python 和 TypeScript 从零实现字节级 BPE，并与 GPT-2、BERT、cl100k_base、o200k_base 对比 token 数量和成本。</p>]]></description>
+</item>
+<item>
     <title>Transformer 架构与注意力机制</title>
     <link>https://note.nolang.xyz/posts/llm-transformer/</link>
     <pubDate>Sat, 26 Dec 2026 10:30:00 &#43;0800</pubDate>
     <author>Jinyun</author>
     <guid>https://note.nolang.xyz/posts/llm-transformer/</guid>
-    <description><![CDATA[<p>上一篇从概率角度解释了语言模型的目标：给定上下文预测下一个 token。本文进入模型内部，回答三个问题：为什么自注意力能够替代 RNN 的循环结构；Q、K、V、缩放点积、多头、因果 mask、位置编码、残差和 LayerNorm 如何组合成一个 Transformer Block；一个最小的 Decoder-only GPT 如何从零训练并生成文本。文中先用 PyTorch 实现并训练一个 2.8 万参数的 mini GPT，再用 TypeScript 对同一组权重做注意力数值对齐，最后给出参数量、FLOPs 和 KV Cache 的估算方法。</p>]]></description>
+    <description><![CDATA[<p>前两篇分别从概率角度解释了语言模型的目标、从分词角度解释了文本如何变成 token。本文进入模型内部，回答三个问题：为什么自注意力能够替代 RNN 的循环结构；Q、K、V、缩放点积、多头、因果 mask、位置编码、残差和 LayerNorm 如何组合成一个 Transformer Block；一个最小的 Decoder-only GPT 如何从零训练并生成文本。文中先用 PyTorch 实现并训练一个 2.8 万参数的 mini GPT，再用 TypeScript 对同一组权重做注意力数值对齐，最后给出参数量、FLOPs 和 KV Cache 的估算方法。</p>]]></description>
 </item>
 <item>
     <title>LLM 全景与数学基础</title>

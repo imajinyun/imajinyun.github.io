@@ -3,13 +3,21 @@
         <title>离散数学 - series - Jinyun&#39;s Notes</title>
         <link>https://note.nolang.xyz/series/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A6/</link>
         <description>离散数学 - series - Jinyun&#39;s Notes</description>
-        <generator>Hugo -- gohugo.io</generator><language>zh-CN</language><lastBuildDate>Wed, 23 Dec 2026 08:00:00 &#43;0800</lastBuildDate><atom:link href="https://note.nolang.xyz/series/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A6/index.xml" rel="self" type="application/rss+xml" /><item>
+        <generator>Hugo -- gohugo.io</generator><language>zh-CN</language><lastBuildDate>Thu, 24 Dec 2026 08:00:00 &#43;0800</lastBuildDate><atom:link href="https://note.nolang.xyz/series/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A6/index.xml" rel="self" type="application/rss+xml" /><item>
+    <title>Discrete Mathematics 谓词逻辑习题</title>
+    <link>https://note.nolang.xyz/posts/discrete-mathematics-predicate-logic-exercises/</link>
+    <pubDate>Thu, 24 Dec 2026 08:00:00 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/discrete-mathematics-predicate-logic-exercises/</guid>
+    <description><![CDATA[<p>本文整理教材《离散数学》第 3 章「谓词逻辑」的课后习题（第 64～65 页），按单项选择题、填空题、简答题、证明题四类，以 Q &amp; A 的形式给出题目与解答。题号与教材保持一致；对应的知识点讲解见 <a href="../discrete-mathematics-predicate-logic/" rel="">谓词逻辑</a>。</p>]]></description>
+</item>
+<item>
     <title>Discrete Mathematics 命题逻辑的推理理论习题</title>
     <link>https://note.nolang.xyz/posts/discrete-mathematics-inference-exercises/</link>
     <pubDate>Wed, 23 Dec 2026 08:00:00 &#43;0800</pubDate>
     <author>Jinyun</author>
     <guid>https://note.nolang.xyz/posts/discrete-mathematics-inference-exercises/</guid>
-    <description><![CDATA[<p>本文整理教材《离散数学》第 2 章「命题逻辑的推理理论」的课后习题（第 51～52 页），按单项选择题、填空题、简答题、证明题四类，以 Q &amp; A 的形式给出题目与解答。题号与教材保持一致；对应的知识点讲解见 <a href="https://note.nolang.xyz/posts/discrete-mathematics-inference/" target="_blank" rel="noopener noreferrer ">命题逻辑的推理理论</a>。</p>]]></description>
+    <description><![CDATA[<p>本文整理教材《离散数学》第 2 章「命题逻辑的推理理论」的课后习题（第 51～52 页），按单项选择题、填空题、简答题、证明题四类，以 Q &amp; A 的形式给出题目与解答。题号与教材保持一致；对应的知识点讲解见 <a href="../discrete-mathematics-inference/" rel="">命题逻辑的推理理论</a>。</p>]]></description>
 </item>
 <item>
     <title>Discrete Mathematics 命题与命题公式习题</title>
@@ -17,7 +25,7 @@
     <pubDate>Mon, 21 Dec 2026 21:50:00 &#43;0800</pubDate>
     <author>Jinyun</author>
     <guid>https://note.nolang.xyz/posts/discrete-mathematics-propositional-logic-exercises/</guid>
-    <description><![CDATA[<p>本文整理教材《离散数学》第 1 章「命题与命题公式」的课后习题（第 33～36 页），按单项选择题、填空题、简答题、证明题四类，以 Q &amp; A 的形式给出题目与解答。题号与教材保持一致，真值用 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi mathvariant="normal">/</mi><mi>F</mi></mrow><annotation encoding="application/x-tex">T/F</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span></span></span></span> 表示；对应的知识点讲解见 <a href="https://note.nolang.xyz/posts/discrete-mathematics-propositional-logic/" target="_blank" rel="noopener noreferrer ">命题与命题公式</a>。</p>]]></description>
+    <description><![CDATA[<p>本文整理教材《离散数学》第 1 章「命题与命题公式」的课后习题（第 33～36 页），按单项选择题、填空题、简答题、证明题四类，以 Q &amp; A 的形式给出题目与解答。题号与教材保持一致，真值用 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi mathvariant="normal">/</mi><mi>F</mi></mrow><annotation encoding="application/x-tex">T/F</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span></span></span></span> 表示；对应的知识点讲解见 <a href="../discrete-mathematics-propositional-logic/" rel="">命题与命题公式</a>。</p>]]></description>
 </item>
 <item>
     <title>Discrete Mathematics 离散数学速查与答题模板</title>
@@ -74,14 +82,6 @@
     <author>Jinyun</author>
     <guid>https://note.nolang.xyz/posts/discrete-mathematics-sets/</guid>
     <description><![CDATA[<p>集合是离散数学描述对象与关系的基本工具。本章整理集合、子集、幂集、基数等基本概念，集合的并、交、差、补与对称差运算及常用恒等式，有序对与笛卡尔积的定义和性质，容斥原理与有限集合计数，以及用双向包含证明集合相等的标准写法。</p>]]></description>
-</item>
-<item>
-    <title>Discrete Mathematics 谓词逻辑</title>
-    <link>https://note.nolang.xyz/posts/discrete-mathematics-predicate-logic/</link>
-    <pubDate>Sat, 05 Dec 2026 11:32:50 &#43;0800</pubDate>
-    <author>Jinyun</author>
-    <guid>https://note.nolang.xyz/posts/discrete-mathematics-predicate-logic/</guid>
-    <description><![CDATA[<p>命题逻辑无法刻画命题内部的个体与关系，谓词逻辑通过个体词、谓词和量词把自然语言命题进一步形式化。本章介绍个体词、谓词与量词的基本概念，谓词公式与命题符号化模板，解释与公式分类，常用量词等值式，前束范式的化简步骤，以及四条量词规则和谓词推理的基本策略。</p>]]></description>
 </item>
 </channel>
 </rss>
