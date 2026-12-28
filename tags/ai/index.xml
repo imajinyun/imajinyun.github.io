@@ -3,7 +3,16 @@
         <title>AI - 标签 - Jinyun&#39;s Notes</title>
         <link>https://note.nolang.xyz/tags/ai/</link>
         <description>AI - 标签 - Jinyun&#39;s Notes</description>
-        <generator>Hugo -- gohugo.io</generator><language>zh-CN</language><lastBuildDate>Mon, 28 Dec 2026 07:30:00 &#43;0800</lastBuildDate><atom:link href="https://note.nolang.xyz/tags/ai/index.xml" rel="self" type="application/rss+xml" /><item>
+        <generator>Hugo -- gohugo.io</generator><language>zh-CN</language><lastBuildDate>Mon, 28 Dec 2026 08:00:00 &#43;0800</lastBuildDate><atom:link href="https://note.nolang.xyz/tags/ai/index.xml" rel="self" type="application/rss+xml" /><item>
+    <title>微调与领域适配</title>
+    <link>https://note.nolang.xyz/posts/llm-fine-tuning-adaptation/</link>
+    <pubDate>Mon, 28 Dec 2026 08:00:00 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/llm-fine-tuning-adaptation/</guid>
+    <description><![CDATA[<p>Prompt、RAG 和长上下文解决的是「模型已经会，但缺少信息或需要临时约束」的问题；微调解决的是「模型行为、输出格式、领域表达或任务模式不符合要求」的问题。微调不是把知识灌进模型的万能手段，也不是 Prompt 的简单替代品：它通过改变模型参数，让模型在特定任务上更稳定地遵循指令、使用领域语言、输出结构化结果，或者把大模型的能力压缩到更小、更便宜的模型里。真正决定微调效果的往往不是框架和超参数，而是任务定义、数据质量、评测体系和上线后的反馈闭环。</p>
+<p>本文从微调在 LLM 工程中的定位讲起，覆盖全量微调与参数高效微调、LoRA 与 QLoRA、指令数据构造与质量管理、偏好对齐与领域适配、训练工程、评测验证、部署推理和完整落地流程，最后用 Python 和 TypeScript 实现两个双栈示例：LoRA 前向、合并与显存估算，以及指令数据审计与 SFT Token 预算。</p>]]></description>
+</item>
+<item>
     <title>Agent 与工具调用</title>
     <link>https://note.nolang.xyz/posts/llm-agent-tool-use/</link>
     <pubDate>Mon, 28 Dec 2026 07:30:00 &#43;0800</pubDate>
@@ -80,14 +89,6 @@
     <author>Jinyun</author>
     <guid>https://note.nolang.xyz/posts/llm-transformer/</guid>
     <description><![CDATA[<p>前两篇分别从概率角度解释了语言模型的目标、从分词角度解释了文本如何变成 token。本文进入模型内部，回答三个问题：为什么自注意力能够替代 RNN 的循环结构；Q、K、V、缩放点积、多头、因果 mask、位置编码、残差和 LayerNorm 如何组合成一个 Transformer Block；一个最小的 Decoder-only GPT 如何从零训练并生成文本。文中先用 PyTorch 实现并训练一个 2.8 万参数的 mini GPT，再用 TypeScript 对同一组权重做注意力数值对齐，最后给出参数量、FLOPs 和 KV Cache 的估算方法。</p>]]></description>
-</item>
-<item>
-    <title>LLM 全景与数学基础</title>
-    <link>https://note.nolang.xyz/posts/llm-foundations/</link>
-    <pubDate>Sat, 26 Dec 2026 10:00:00 &#43;0800</pubDate>
-    <author>Jinyun</author>
-    <guid>https://note.nolang.xyz/posts/llm-foundations/</guid>
-    <description><![CDATA[<p>大语言模型（Large Language Model，LLM）看起来像在「理解」文本，但它的训练目标非常朴素：给定前文，预测下一个 token 的概率分布。Prompt、RAG、Agent、微调和推理优化，都是围绕这个条件概率模型做文章。本文作为「LLM 从入门到进阶」系列的第一篇，先建立四个最小数学概念：语言模型的链式分解、交叉熵与困惑度、Embedding 表示、梯度下降；然后给出从 N-gram 到 Transformer 的演进地图，以及预训练、SFT 和对齐三阶段的全景。文中所有示例都提供 Python 与 TypeScript 双栈实现，并在同一语料上交叉验证输出。</p>]]></description>
 </item>
 </channel>
 </rss>

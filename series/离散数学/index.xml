@@ -9,7 +9,7 @@
     <pubDate>Fri, 25 Dec 2026 08:00:00 &#43;0800</pubDate>
     <author>Jinyun</author>
     <guid>https://note.nolang.xyz/posts/discrete-mathematics-sets-exercises/</guid>
-    <description><![CDATA[<p>本文整理教材《离散数学》第 4 章「集合」的课后习题（第 78～80 页），按单项选择题、填空题、简答题、证明题四类，以 Q &amp; A 的形式给出题目与解答。题号与教材保持一致；对应的知识点讲解见 <a href="../discrete-mathematics-sets/" rel="">集合</a>。</p>]]></description>
+    <description><![CDATA[<p>本文整理教材《离散数学》第 4 章「集合」的课后习题（第 78～80 页），按选择题、填空题、简答题和证明题给出解答。题号沿用教材，个别题目补明了取值范围或量词的作用范围。对应的知识点讲解见 <a href="../discrete-mathematics-sets/" rel="">集合</a>。</p>]]></description>
 </item>
 <item>
     <title>Discrete Mathematics 谓词逻辑习题</title>
@@ -25,7 +25,7 @@
     <pubDate>Wed, 23 Dec 2026 08:00:00 &#43;0800</pubDate>
     <author>Jinyun</author>
     <guid>https://note.nolang.xyz/posts/discrete-mathematics-inference-exercises/</guid>
-    <description><![CDATA[<p>本文整理教材《离散数学》第 2 章「命题逻辑的推理理论」的课后习题（第 51～52 页），按单项选择题、填空题、简答题、证明题四类，以 Q &amp; A 的形式给出题目与解答。题号与教材保持一致；对应的知识点讲解见 <a href="../discrete-mathematics-inference/" rel="">命题逻辑的推理理论</a>。</p>]]></description>
+    <description><![CDATA[<p>本文整理教材《离散数学》第 2 章「命题逻辑的推理理论」的课后习题（第 51～52 页），按单项选择题、填空题、简答题、证明题四类，以 Q &amp; A 的形式给出题目与解答。题号与教材保持一致。对应的知识点讲解见 <a href="../discrete-mathematics-inference/" rel="">命题逻辑的推理理论</a>。</p>]]></description>
 </item>
 <item>
     <title>Discrete Mathematics 命题与命题公式习题</title>
@@ -33,7 +33,7 @@
     <pubDate>Mon, 21 Dec 2026 21:50:00 &#43;0800</pubDate>
     <author>Jinyun</author>
     <guid>https://note.nolang.xyz/posts/discrete-mathematics-propositional-logic-exercises/</guid>
-    <description><![CDATA[<p>本文整理教材《离散数学》第 1 章「命题与命题公式」的课后习题（第 33～36 页），按单项选择题、填空题、简答题、证明题四类，以 Q &amp; A 的形式给出题目与解答。题号与教材保持一致，真值用 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi mathvariant="normal">/</mi><mi>F</mi></mrow><annotation encoding="application/x-tex">T/F</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span></span></span></span> 表示；对应的知识点讲解见 <a href="../discrete-mathematics-propositional-logic/" rel="">命题与命题公式</a>。</p>]]></description>
+    <description><![CDATA[<p>本文整理教材《离散数学》第 1 章「命题与命题公式」的课后习题（第 33～36 页），按单项选择题、填空题、简答题、证明题四类，以 Q &amp; A 的形式给出题目与解答。题号与教材保持一致，真值用 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi mathvariant="normal">/</mi><mi>F</mi></mrow><annotation encoding="application/x-tex">T/F</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span></span></span></span> 表示。对应的知识点讲解见 <a href="../discrete-mathematics-propositional-logic/" rel="">命题与命题公式</a>。</p>]]></description>
 </item>
 <item>
     <title>Discrete Mathematics 离散数学速查与答题模板</title>
