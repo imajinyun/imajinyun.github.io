@@ -3,7 +3,15 @@
         <title>离散数学 - 标签 - Jinyun&#39;s Notes</title>
         <link>https://note.nolang.xyz/tags/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A6/</link>
         <description>离散数学 - 标签 - Jinyun&#39;s Notes</description>
-        <generator>Hugo -- gohugo.io</generator><language>zh-CN</language><lastBuildDate>Thu, 24 Dec 2026 08:00:00 &#43;0800</lastBuildDate><atom:link href="https://note.nolang.xyz/tags/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A6/index.xml" rel="self" type="application/rss+xml" /><item>
+        <generator>Hugo -- gohugo.io</generator><language>zh-CN</language><lastBuildDate>Fri, 25 Dec 2026 08:00:00 &#43;0800</lastBuildDate><atom:link href="https://note.nolang.xyz/tags/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A6/index.xml" rel="self" type="application/rss+xml" /><item>
+    <title>Discrete Mathematics 集合习题</title>
+    <link>https://note.nolang.xyz/posts/discrete-mathematics-sets-exercises/</link>
+    <pubDate>Fri, 25 Dec 2026 08:00:00 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/discrete-mathematics-sets-exercises/</guid>
+    <description><![CDATA[<p>本文整理教材《离散数学》第 4 章「集合」的课后习题（第 78～80 页），按单项选择题、填空题、简答题、证明题四类，以 Q &amp; A 的形式给出题目与解答。题号与教材保持一致；对应的知识点讲解见 <a href="../discrete-mathematics-sets/" rel="">集合</a>。</p>]]></description>
+</item>
+<item>
     <title>Discrete Mathematics 谓词逻辑习题</title>
     <link>https://note.nolang.xyz/posts/discrete-mathematics-predicate-logic-exercises/</link>
     <pubDate>Thu, 24 Dec 2026 08:00:00 &#43;0800</pubDate>
@@ -74,14 +82,6 @@
     <author>Jinyun</author>
     <guid>https://note.nolang.xyz/posts/discrete-mathematics-relations-functions/</guid>
     <description><![CDATA[<p>关系与函数把集合论推广到元素之间的联系和映射。本章介绍二元关系的表示方法、五种基本性质、逆关系、复合关系、关系幂与三种闭包，等价关系与划分、偏序关系与哈斯图，以及函数的分类、复合函数和反函数。关系性质的判别、闭包计算和哈斯图绘制是本章的核心题型。</p>]]></description>
-</item>
-<item>
-    <title>Discrete Mathematics 集合</title>
-    <link>https://note.nolang.xyz/posts/discrete-mathematics-sets/</link>
-    <pubDate>Sun, 06 Dec 2026 11:32:50 &#43;0800</pubDate>
-    <author>Jinyun</author>
-    <guid>https://note.nolang.xyz/posts/discrete-mathematics-sets/</guid>
-    <description><![CDATA[<p>集合是离散数学描述对象与关系的基本工具。本章整理集合、子集、幂集、基数等基本概念，集合的并、交、差、补与对称差运算及常用恒等式，有序对与笛卡尔积的定义和性质，容斥原理与有限集合计数，以及用双向包含证明集合相等的标准写法。</p>]]></description>
 </item>
 </channel>
 </rss>
