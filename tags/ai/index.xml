@@ -3,8 +3,62 @@
         <title>AI - 标签 - Jinyun&#39;s Notes</title>
         <link>https://note.nolang.xyz/tags/ai/</link>
         <description>AI - 标签 - Jinyun&#39;s Notes</description>
-        <generator>Hugo -- gohugo.io</generator><language>zh-CN</language><lastBuildDate>Mon, 28 Dec 2026 08:00:00 &#43;0800</lastBuildDate><atom:link href="https://note.nolang.xyz/tags/ai/index.xml" rel="self" type="application/rss+xml" /><item>
-    <title>微调与领域适配</title>
+        <generator>Hugo -- gohugo.io</generator><language>zh-CN</language><lastBuildDate>Tue, 29 Dec 2026 10:50:00 &#43;0800</lastBuildDate><atom:link href="https://note.nolang.xyz/tags/ai/index.xml" rel="self" type="application/rss+xml" /><item>
+    <title>代码助手与研发提效实战</title>
+    <link>https://note.nolang.xyz/posts/llm-code-assistant/</link>
+    <pubDate>Tue, 29 Dec 2026 10:50:00 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/llm-code-assistant/</guid>
+    <description><![CDATA[<p>代码助手是 LLM 在研发场景中最直接的落地形态：从 IDE 里的代码补全、仓库问答、代码审查，到根据 issue 生成补丁、自动修复测试和重构迁移。它和通用聊天机器人的最大区别在于，代码助手必须理解仓库结构、符号依赖、调用链、测试和项目规范，生成的结果还要能编译、能运行、能通过测试、能安全合入。一个能补全几行代码的模型离生产级代码助手还很远，真正的难点在于上下文构建、补丁格式、执行验证、评测体系和代码安全。</p>
+<p>本文从代码助手的能力形态和参考架构讲起，覆盖仓库索引、代码检索、上下文选择与 token 预算、FIM 补全、代码审查与自动修复、测试生成与执行沙箱、评测方法、安全合规和工程部署，最后用 Python 和 TypeScript 实现两个双栈示例：代码上下文选择与 token 预算，以及 Patch 验证与代码助手评测。</p>]]></description>
+</item>
+<item>
+    <title>企业知识库问答系统实战</title>
+    <link>https://note.nolang.xyz/posts/llm-enterprise-knowledge-base/</link>
+    <pubDate>Tue, 29 Dec 2026 10:32:00 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/llm-enterprise-knowledge-base/</guid>
+    <description><![CDATA[<p>企业知识库问答是 RAG 最典型的落地场景：员工问制度、流程、产品、客户和运维问题，系统从企业文档中检索证据并生成带引用的回答。它看起来只是「检索加生成」，真正落地时却会遇到文档格式混乱、权限复杂、知识过期、检索不到、引用错误、该拒答却编造、多租户隔离和成本失控等问题。一个演示 Demo 可以用几十行代码跑通，但一个能被业务长期信任的知识库系统，需要把文档接入、解析、切块、索引、权限、检索、重排、生成、引用、评测、运营和部署全部串起来。</p>
+<p>本文从企业知识库问答与通用 RAG 的差异讲起，覆盖文档接入与解析、切块与索引、检索与重排、生成与引用、权限与合规、评测与运营、成本与部署，最后用 Python 和 TypeScript 实现两个双栈示例：权限过滤、混合检索与 RRF，以及问答评测、拒答与引用归因。</p>]]></description>
+</item>
+<item>
+    <title>LLM 应用架构与工程化：从原型到生产</title>
+    <link>https://note.nolang.xyz/posts/llm-app-architecture/</link>
+    <pubDate>Tue, 29 Dec 2026 10:25:00 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/llm-app-architecture/</guid>
+    <description><![CDATA[<p>把一个 LLM 原型做成生产系统，难点通常不在第一次调用模型，而在调用之后的工程问题：模型 API 超时或限流怎么办、长上下文导致 token 成本失控怎么办、Prompt 和模型版本如何管理、缓存如何避免串扰、多租户如何隔离、重试如何不放大故障、灰度发布如何回滚、线上问题如何定位。原型只关心「能不能答出来」，生产系统要同时关心「稳定、便宜、安全、可观测、可演进」。</p>
+<p>本文从原型到生产的差距讲起，覆盖参考架构、模型网关与路由、可靠性与降级、缓存、限流与多租户、配置与 Prompt 版本管理、成本治理、部署形态与容量规划、可观测性与发布，最后用 Python 和 TypeScript 实现两个双栈示例：模型路由与成本估算，以及网关请求调度。</p>]]></description>
+</item>
+<item>
+    <title>LLM 评测、安全与可观测性</title>
+    <link>https://note.nolang.xyz/posts/llm-evaluation-safety-observability/</link>
+    <pubDate>Tue, 29 Dec 2026 10:00:00 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/llm-evaluation-safety-observability/</guid>
+    <description><![CDATA[<p>把 LLM 应用跑通只是开始，真正决定它能否长期稳定运行的是三个持续要回答的问题：效果是否真的变好、系统是否足够安全、线上到底发生了什么。评测回答效果，安全回答边界，可观测性回答事实。三者并不是三个独立团队的独立工作：评测集来自线上 bad case，安全策略需要离线评测验证，线上观测依赖统一的 trace、标签和版本信息，缺少任何一个环节，系统都会陷入「改完不知道有没有变好、出事不知道原因、修完不知道会不会复发」的循环。</p>
+<p>本文从评测、安全和可观测性的整体闭环讲起，覆盖评测体系设计、评测执行与回归、安全威胁模型、安全防护体系、日志指标与 Trace、成本观测、告警排障和发布门禁，最后用 Python 和 TypeScript 实现两个双栈示例：评测聚合与切片诊断，以及 Trace 成本与错误归因。</p>]]></description>
+</item>
+<item>
+    <title>多模态大模型</title>
+    <link>https://note.nolang.xyz/posts/llm-multimodal/</link>
+    <pubDate>Tue, 29 Dec 2026 07:45:00 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/llm-multimodal/</guid>
+    <description><![CDATA[<p>文本模型只能处理文字，而真实业务中的大量信息存在于截图、扫描件、表格、图表、界面、视频和音频里。多模态大模型把视觉、音频等模态编码成模型可以处理的 token，再与语言模型对齐，使模型能够看图回答问题、理解文档版面、操作界面、分析图表和进行跨模态推理。多模态不是简单地在语言模型前面加一个图像编码器：图像如何切块、分辨率如何选择、视觉 token 如何压缩、编码器与语言模型如何对齐、训练数据如何构造、幻觉如何评测、视觉注入如何防护，都会直接决定系统效果。</p>
+<p>本文从多模态大模型的基本架构讲起，覆盖视觉编码与图像 token、连接器、训练范式、典型任务、多模态 RAG 与文档系统、评测、部署优化和常见误区，最后用 Python 和 TypeScript 实现两个双栈示例：视觉 Token 预算与图像分块，以及多模态文档问答评测与失败归因。</p>]]></description>
+</item>
+<item>
+    <title>推理模型与测试时计算</title>
+    <link>https://note.nolang.xyz/posts/llm-reasoning-test-time/</link>
+    <pubDate>Tue, 29 Dec 2026 07:30:00 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/llm-reasoning-test-time/</guid>
+    <description><![CDATA[<p>普通对话模型通常在生成每个 token 时只做一次前向计算，答案的质量主要取决于模型参数和上下文；推理模型则允许模型在给出最终答案前生成更长的中间推理，用更多的测试时计算（Test-time Compute）换取复杂任务上的准确率。测试时计算不仅指「让模型多想一会儿」，还包括多次采样、投票、验证器重排、树搜索、工具调用和预算分配。它把推理从「一次前向传播」变成「一个可控的计算过程」，但也带来了新的问题：什么时候值得多算、算多少、如何验证中间步骤、如何避免过度思考和奖励黑客、如何评测推理质量以及如何控制延迟和成本。</p>
+<p>本文从推理模型的基本机制讲起，覆盖链式思维、过程奖励与结果奖励、可验证奖励强化学习、GRPO、推理蒸馏、测试时计算策略、推理模型的 Prompt 与评测、部署与成本控制，最后用 Python 和 TypeScript 实现两个双栈示例：self-consistency 与验证器重排，以及推理轨迹评测与错误归因。</p>]]></description>
+</item>
+<item>
+    <title>LLM 微调与领域适配</title>
     <link>https://note.nolang.xyz/posts/llm-fine-tuning-adaptation/</link>
     <pubDate>Mon, 28 Dec 2026 08:00:00 &#43;0800</pubDate>
     <author>Jinyun</author>
@@ -13,7 +67,7 @@
 <p>本文从微调在 LLM 工程中的定位讲起，覆盖全量微调与参数高效微调、LoRA 与 QLoRA、指令数据构造与质量管理、偏好对齐与领域适配、训练工程、评测验证、部署推理和完整落地流程，最后用 Python 和 TypeScript 实现两个双栈示例：LoRA 前向、合并与显存估算，以及指令数据审计与 SFT Token 预算。</p>]]></description>
 </item>
 <item>
-    <title>Agent 与工具调用</title>
+    <title>LLM Agent 与工具调用</title>
     <link>https://note.nolang.xyz/posts/llm-agent-tool-use/</link>
     <pubDate>Mon, 28 Dec 2026 07:30:00 &#43;0800</pubDate>
     <author>Jinyun</author>
@@ -31,64 +85,13 @@
 <p>上一篇已经讲过 Embedding 与向量检索的算法和索引，这一篇把视角抬到系统层：从离线索引和在线查询的整体架构出发，覆盖文档解析与切块、查询理解与路由、检索与重排、上下文打包与生成、评测体系、性能成本与运维，最后用 Python 和 TypeScript 实现两个双栈示例：上下文打包与引用校验、RAG 评测与失败归因。</p>]]></description>
 </item>
 <item>
-    <title>Embedding 与向量检索</title>
+    <title>LLM Embedding 与向量检索</title>
     <link>https://note.nolang.xyz/posts/llm-embedding-retrieval/</link>
     <pubDate>Sun, 27 Dec 2026 11:00:00 &#43;0800</pubDate>
     <author>Jinyun</author>
     <guid>https://note.nolang.xyz/posts/llm-embedding-retrieval/</guid>
     <description><![CDATA[<p>大模型能回答问题，前提是先把相关信息找出来。模型参数里存的是通用知识，企业的制度文档、代码仓库、工单记录和会议纪要并不在权重里；即使上下文窗口越来越长，把所有资料一次性塞进去也不现实。检索要解决的问题是：给定一个问题，从海量文本中快速找出最相关的少量片段，再用尽量少的 token 交给模型。Embedding 把文本映射成稠密向量，向量检索用距离度量语义相似度，索引结构把线性扫描降成近似最近邻搜索，混合检索和重排再把词法匹配与语义匹配的优势结合起来。</p>
 <p>本文从文本表示、相似度度量、Embedding 模型选型、向量索引、混合检索、Rerank 和检索评测展开，覆盖原理、算法与工程落地。最后用 Python 和 TypeScript 实现两个可运行示例：第一个实现 Flat 与 IVF 检索、Recall@k/MRR@k/nDCG@k 评测和内存估算；第二个实现 BM25 与向量双路召回、加权 RRF 融合、MMR 多样性选择和模拟 Rerank，两种语言输出逐行一致。</p>]]></description>
-</item>
-<item>
-    <title>Prompt 工程与上下文工程</title>
-    <link>https://note.nolang.xyz/posts/llm-prompt-context-engineering/</link>
-    <pubDate>Sun, 27 Dec 2026 10:00:00 &#43;0800</pubDate>
-    <author>Jinyun</author>
-    <guid>https://note.nolang.xyz/posts/llm-prompt-context-engineering/</guid>
-    <description><![CDATA[<p>模型选型决定能力上限，Prompt 和上下文决定能力下限。同一个模型，指令写得含糊会答非所问，示例选得不好会学到错误格式，检索片段塞得太满会淹没关键信息，工具输出里混入的恶意指令还可能诱导模型越权操作。Prompt 工程关注如何把任务、约束、示例和输出格式说清楚；上下文工程关注模型在有限窗口里看到哪些信息、按什么顺序排列、各占多少预算、哪些内容不可信。两者在真实系统里是一体的：Prompt 是上下文的组织方式，上下文是 Prompt 的数据来源。</p>
-<p>本文从 Prompt 的分层结构、Few-shot 示例工程、结构化输出、上下文预算与压缩、长对话记忆、RAG 上下文注入、提示注入防护、输出护栏和评测版本管理展开，最后用 Python 和 TypeScript 实现一个上下文预算分配器，以及一个提示注入检测与输出校验器，两种语言输出逐行一致。</p>]]></description>
-</item>
-<item>
-    <title>主流模型家族与选型</title>
-    <link>https://note.nolang.xyz/posts/llm-model-families/</link>
-    <pubDate>Sat, 26 Dec 2026 14:00:00 &#43;0800</pubDate>
-    <author>Jinyun</author>
-    <guid>https://note.nolang.xyz/posts/llm-model-families/</guid>
-    <description><![CDATA[<p>前五篇分别讲清了 LLM 的数学目标、分词、Transformer 结构、训练对齐和推理机制。走到落地环节，第一个问题往往不是「怎么写 Prompt」，而是「选哪个模型」：同样是 7B、70B 或闭源 API，不同家族在架构、训练数据、上下文长度、工具调用、许可证、价格和延迟上差异很大。选错模型，后面的 Prompt 工程、RAG 和微调都在为错误的基础设施买单。</p>
-<p>本文从架构谱系出发，梳理 OpenAI GPT、Anthropic Claude、Google Gemini、Meta Llama、阿里 Qwen、DeepSeek、Mistral 等主流家族的技术定位，再讨论评测基准、开源许可证、成本与延迟模型、选型流程和多模型路由。最后用 Python 和 TypeScript 实现一个多维度选型评分器，以及一个 API、自部署 TCO 与级联路由的成本模拟器，两种语言输出逐行一致。</p>
-<p>模型版本、价格、上下文长度和许可证变化很快，文中的型号和数值只用于说明技术路线与计算方法，实际选型请以各厂商官方文档、模型卡和法务意见为准。</p>]]></description>
-</item>
-<item>
-    <title>推理与解码：KV Cache、采样策略与推理优化</title>
-    <link>https://note.nolang.xyz/posts/llm-inference-decoding/</link>
-    <pubDate>Sat, 26 Dec 2026 13:00:00 &#43;0800</pubDate>
-    <author>Jinyun</author>
-    <guid>https://note.nolang.xyz/posts/llm-inference-decoding/</guid>
-    <description><![CDATA[<p>训练完成之后，模型并不会直接输出一段文本，而是每一步只给出下一个 token 的概率分布，再由解码策略选出一个 token 拼回上下文，循环往复。这个过程里有两个性能特征完全不同的阶段：prefill 并行处理整段 prompt，decode 每次只生成一个 token；KV Cache 决定了长上下文和高并发能撑多少，采样策略决定了输出是稳定还是发散，投机解码和连续批处理则决定了服务吞吐和延迟。本文从一次请求的生命周期讲起，拆解 prefill 与 decode、KV Cache、PagedAttention、temperature、top-k、top-p、beam search、结构化输出和投机解码，最后用 Python 和 TypeScript 分别验证 KV Cache 增量解码的数值等价性，以及采样、投机解码和 KV 容量的计算。</p>]]></description>
-</item>
-<item>
-    <title>训练与对齐：预训练、SFT、RLHF 与 DPO</title>
-    <link>https://note.nolang.xyz/posts/llm-training-alignment/</link>
-    <pubDate>Sat, 26 Dec 2026 12:00:00 &#43;0800</pubDate>
-    <author>Jinyun</author>
-    <guid>https://note.nolang.xyz/posts/llm-training-alignment/</guid>
-    <description><![CDATA[<p>前几篇从概率目标、分词和 Transformer 结构解释了模型如何表示文本、如何预测下一个 token。但一个随机初始化的网络不会自动成为可用的助手，它需要经历预训练、监督微调和偏好对齐三个阶段。本文回答四个问题：预训练到底在优化什么，Scaling Laws 如何指导参数量与数据量的分配；SFT 为什么通常只在回答部分计算 loss，chat template 和 loss mask 如何配合；奖励模型如何把人类偏好变成标量，PPO 为什么需要 KL 约束；DPO 如何从同一个目标推导出来并消掉显式奖励模型。最后用 Python 和 TypeScript 分别实现 SFT loss mask、Bradley-Terry 损失、PPO 裁剪目标和 DPO 更新，并交叉验证数值。</p>]]></description>
-</item>
-<item>
-    <title>Tokenizer 与文本表示</title>
-    <link>https://note.nolang.xyz/posts/llm-tokenizer/</link>
-    <pubDate>Sat, 26 Dec 2026 11:00:00 &#43;0800</pubDate>
-    <author>Jinyun</author>
-    <guid>https://note.nolang.xyz/posts/llm-tokenizer/</guid>
-    <description><![CDATA[<p>上一篇从概率角度解释了语言模型的目标：给定上下文预测下一个 token。但模型并不直接读取字符串，它看到的是一串整数 ID；Tokenizer 负责把原始文本切成 token 并映射成 ID。分词方式直接决定了序列长度、上下文窗口占用、推理成本和多语言表现，也决定了模型能否正确处理中文、代码、数字和特殊控制符。本文从字符、词、子词三种粒度讲起，拆解 BPE、WordPiece、Unigram/SentencePiece 的训练与编码过程，讨论特殊 token 与 chat template，最后用 Python 和 TypeScript 从零实现字节级 BPE，并与 GPT-2、BERT、cl100k_base、o200k_base 对比 token 数量和成本。</p>]]></description>
-</item>
-<item>
-    <title>Transformer 架构与注意力机制</title>
-    <link>https://note.nolang.xyz/posts/llm-transformer/</link>
-    <pubDate>Sat, 26 Dec 2026 10:30:00 &#43;0800</pubDate>
-    <author>Jinyun</author>
-    <guid>https://note.nolang.xyz/posts/llm-transformer/</guid>
-    <description><![CDATA[<p>前两篇分别从概率角度解释了语言模型的目标、从分词角度解释了文本如何变成 token。本文进入模型内部，回答三个问题：为什么自注意力能够替代 RNN 的循环结构；Q、K、V、缩放点积、多头、因果 mask、位置编码、残差和 LayerNorm 如何组合成一个 Transformer Block；一个最小的 Decoder-only GPT 如何从零训练并生成文本。文中先用 PyTorch 实现并训练一个 2.8 万参数的 mini GPT，再用 TypeScript 对同一组权重做注意力数值对齐，最后给出参数量、FLOPs 和 KV Cache 的估算方法。</p>]]></description>
 </item>
 </channel>
 </rss>

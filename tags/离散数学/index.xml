@@ -3,42 +3,10 @@
         <title>离散数学 - 标签 - Jinyun&#39;s Notes</title>
         <link>https://note.nolang.xyz/tags/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A6/</link>
         <description>离散数学 - 标签 - Jinyun&#39;s Notes</description>
-        <generator>Hugo -- gohugo.io</generator><language>zh-CN</language><lastBuildDate>Fri, 25 Dec 2026 08:00:00 &#43;0800</lastBuildDate><atom:link href="https://note.nolang.xyz/tags/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A6/index.xml" rel="self" type="application/rss+xml" /><item>
-    <title>Discrete Mathematics 集合习题</title>
-    <link>https://note.nolang.xyz/posts/discrete-mathematics-sets-exercises/</link>
-    <pubDate>Fri, 25 Dec 2026 08:00:00 &#43;0800</pubDate>
-    <author>Jinyun</author>
-    <guid>https://note.nolang.xyz/posts/discrete-mathematics-sets-exercises/</guid>
-    <description><![CDATA[<p>本文整理教材《离散数学》第 4 章「集合」的课后习题（第 78～80 页），按选择题、填空题、简答题和证明题给出解答。题号沿用教材，个别题目补明了取值范围或量词的作用范围。对应的知识点讲解见 <a href="../discrete-mathematics-sets/" rel="">集合</a>。</p>]]></description>
-</item>
-<item>
-    <title>Discrete Mathematics 谓词逻辑习题</title>
-    <link>https://note.nolang.xyz/posts/discrete-mathematics-predicate-logic-exercises/</link>
-    <pubDate>Thu, 24 Dec 2026 08:00:00 &#43;0800</pubDate>
-    <author>Jinyun</author>
-    <guid>https://note.nolang.xyz/posts/discrete-mathematics-predicate-logic-exercises/</guid>
-    <description><![CDATA[<p>本文整理教材《离散数学》第 3 章「谓词逻辑」的课后习题（第 64～65 页），按单项选择题、填空题、简答题、证明题四类，以 Q &amp; A 的形式给出题目与解答。题号与教材保持一致；对应的知识点讲解见 <a href="../discrete-mathematics-predicate-logic/" rel="">谓词逻辑</a>。</p>]]></description>
-</item>
-<item>
-    <title>Discrete Mathematics 命题逻辑的推理理论习题</title>
-    <link>https://note.nolang.xyz/posts/discrete-mathematics-inference-exercises/</link>
-    <pubDate>Wed, 23 Dec 2026 08:00:00 &#43;0800</pubDate>
-    <author>Jinyun</author>
-    <guid>https://note.nolang.xyz/posts/discrete-mathematics-inference-exercises/</guid>
-    <description><![CDATA[<p>本文整理教材《离散数学》第 2 章「命题逻辑的推理理论」的课后习题（第 51～52 页），按单项选择题、填空题、简答题、证明题四类，以 Q &amp; A 的形式给出题目与解答。题号与教材保持一致。对应的知识点讲解见 <a href="../discrete-mathematics-inference/" rel="">命题逻辑的推理理论</a>。</p>]]></description>
-</item>
-<item>
-    <title>Discrete Mathematics 命题与命题公式习题</title>
-    <link>https://note.nolang.xyz/posts/discrete-mathematics-propositional-logic-exercises/</link>
-    <pubDate>Mon, 21 Dec 2026 21:50:00 &#43;0800</pubDate>
-    <author>Jinyun</author>
-    <guid>https://note.nolang.xyz/posts/discrete-mathematics-propositional-logic-exercises/</guid>
-    <description><![CDATA[<p>本文整理教材《离散数学》第 1 章「命题与命题公式」的课后习题（第 33～36 页），按单项选择题、填空题、简答题、证明题四类，以 Q &amp; A 的形式给出题目与解答。题号与教材保持一致，真值用 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi mathvariant="normal">/</mi><mi>F</mi></mrow><annotation encoding="application/x-tex">T/F</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span></span></span></span> 表示。对应的知识点讲解见 <a href="../discrete-mathematics-propositional-logic/" rel="">命题与命题公式</a>。</p>]]></description>
-</item>
-<item>
+        <generator>Hugo -- gohugo.io</generator><language>zh-CN</language><lastBuildDate>Sat, 14 Apr 2018 14:45:45 &#43;0800</lastBuildDate><atom:link href="https://note.nolang.xyz/tags/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A6/index.xml" rel="self" type="application/rss+xml" /><item>
     <title>Discrete Mathematics 离散数学速查与答题模板</title>
     <link>https://note.nolang.xyz/posts/discrete-mathematics-review/</link>
-    <pubDate>Mon, 21 Dec 2026 11:32:50 &#43;0800</pubDate>
+    <pubDate>Sat, 14 Apr 2018 14:45:45 &#43;0800</pubDate>
     <author>Jinyun</author>
     <guid>https://note.nolang.xyz/posts/discrete-mathematics-review/</guid>
     <description><![CDATA[<p>考前做题时，求主范式要固定变元顺序，求传递闭包要选对矩阵乘法，判断哈密顿图要分清必要条件和充分条件。这份速查按九章内容整理常用公式、24 条易错点和证明题的书写步骤。</p>]]></description>
@@ -46,7 +14,7 @@
 <item>
     <title>Discrete Mathematics 图的应用</title>
     <link>https://note.nolang.xyz/posts/discrete-mathematics-graph-applications/</link>
-    <pubDate>Sun, 20 Dec 2026 11:32:50 &#43;0800</pubDate>
+    <pubDate>Fri, 06 Apr 2018 09:44:34 &#43;0800</pubDate>
     <author>Jinyun</author>
     <guid>https://note.nolang.xyz/posts/discrete-mathematics-graph-applications/</guid>
     <description><![CDATA[<p>在掌握图的基本概念之后，本章讨论几类重要的图及其应用。内容包括欧拉图与哈密顿图的判别条件、平面图与欧拉公式、库拉托夫斯基定理、树、有根树与二叉树的遍历和表达式表示，以及生成树与最小生成树的 Prim、Kruskal 算法。这一章计算题和证明题较多，需要熟练掌握各类判别条件。</p>]]></description>
@@ -54,7 +22,7 @@
 <item>
     <title>Discrete Mathematics 图</title>
     <link>https://note.nolang.xyz/posts/discrete-mathematics-graphs/</link>
-    <pubDate>Sat, 19 Dec 2026 11:32:50 &#43;0800</pubDate>
+    <pubDate>Sat, 31 Mar 2018 11:12:07 &#43;0800</pubDate>
     <author>Jinyun</author>
     <guid>https://note.nolang.xyz/posts/discrete-mathematics-graphs/</guid>
     <description><![CDATA[<p>图论用顶点和边描述离散对象之间的关联。本章介绍无向图、有向图、简单图、完全图、子图与顶点度等基本概念，握手定理及其推论，通路、回路与连通性，邻接矩阵的性质与通路计数，以及图的同构。掌握握手定理和邻接矩阵的计算是学习图论应用的前提。</p>]]></description>
@@ -62,7 +30,7 @@
 <item>
     <title>Discrete Mathematics 格与布尔代数</title>
     <link>https://note.nolang.xyz/posts/discrete-mathematics-lattices-boolean-algebra/</link>
-    <pubDate>Wed, 16 Dec 2026 11:32:50 &#43;0800</pubDate>
+    <pubDate>Fri, 30 Mar 2018 10:44:35 &#43;0800</pubDate>
     <author>Jinyun</author>
     <guid>https://note.nolang.xyz/posts/discrete-mathematics-lattices-boolean-algebra/</guid>
     <description><![CDATA[<p>格是带有两个二元运算的特殊偏序集，布尔代数则是带有补运算的有补分配格。本章介绍格的偏序定义与代数定义、有界格与有补格、分配格的判别与 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">M_3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mn>5</mn></msub></mrow><annotation encoding="application/x-tex">N_5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">5</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 反例，以及布尔代数的基本性质、典型模型和判别步骤。</p>]]></description>
@@ -70,7 +38,7 @@
 <item>
     <title>Discrete Mathematics 代数系统的一般概念</title>
     <link>https://note.nolang.xyz/posts/discrete-mathematics-algebraic-systems/</link>
-    <pubDate>Mon, 14 Dec 2026 11:32:50 &#43;0800</pubDate>
+    <pubDate>Thu, 29 Mar 2018 11:44:25 &#43;0800</pubDate>
     <author>Jinyun</author>
     <guid>https://note.nolang.xyz/posts/discrete-mathematics-algebraic-systems/</guid>
     <description><![CDATA[<p>代数系统研究集合上运算的性质与结构。本章从封闭性、交换律、结合律、分配律、吸收律、幺元、零元和逆元等基本概念出发，依次介绍半群、独异点、群与子群、环、整环和域的定义、判定方法与典型例子，并总结证明某结构是整环或域时的固定步骤。</p>]]></description>
@@ -78,10 +46,42 @@
 <item>
     <title>Discrete Mathematics 关系与函数</title>
     <link>https://note.nolang.xyz/posts/discrete-mathematics-relations-functions/</link>
-    <pubDate>Wed, 09 Dec 2026 11:32:50 &#43;0800</pubDate>
+    <pubDate>Mon, 19 Mar 2018 10:23:26 &#43;0800</pubDate>
     <author>Jinyun</author>
     <guid>https://note.nolang.xyz/posts/discrete-mathematics-relations-functions/</guid>
     <description><![CDATA[<p>关系与函数把集合论推广到元素之间的联系和映射。本章介绍二元关系的表示方法、五种基本性质、逆关系、复合关系、关系幂与三种闭包，等价关系与划分、偏序关系与哈斯图，以及函数的分类、复合函数和反函数。关系性质的判别、闭包计算和哈斯图绘制是本章的核心题型。</p>]]></description>
+</item>
+<item>
+    <title>Discrete Mathematics 集合习题</title>
+    <link>https://note.nolang.xyz/posts/discrete-mathematics-sets-exercises/</link>
+    <pubDate>Sat, 17 Mar 2018 17:41:24 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/discrete-mathematics-sets-exercises/</guid>
+    <description><![CDATA[<p>本文整理教材《离散数学》第 4 章「集合」的课后习题（第 78～80 页），按选择题、填空题、简答题和证明题给出解答。题号沿用教材，个别题目补明了取值范围或量词的作用范围。对应的知识点讲解见 <a href="../discrete-mathematics-sets/" rel="">集合</a>。</p>]]></description>
+</item>
+<item>
+    <title>Discrete Mathematics 集合</title>
+    <link>https://note.nolang.xyz/posts/discrete-mathematics-sets/</link>
+    <pubDate>Sat, 10 Mar 2018 18:24:46 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/discrete-mathematics-sets/</guid>
+    <description><![CDATA[<p>集合是离散数学描述对象与关系的基本工具。本章按教材第 4 章（建议 6 学时）的脉络，从集合、元素、基数与表示法讲起，介绍子集、真子集、集合相等、幂集与全集，接着讨论交、并、差、补和对称差及其运算恒等式，最后引入有序对与笛卡儿积。集合恒等式的证明和笛卡儿积的运算是本章的重点与难点。</p>]]></description>
+</item>
+<item>
+    <title>Discrete Mathematics 谓词逻辑习题</title>
+    <link>https://note.nolang.xyz/posts/discrete-mathematics-predicate-logic-exercises/</link>
+    <pubDate>Wed, 07 Mar 2018 15:11:37 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/discrete-mathematics-predicate-logic-exercises/</guid>
+    <description><![CDATA[<p>本文整理教材《离散数学》第 3 章「谓词逻辑」的课后习题（第 64～65 页），按单项选择题、填空题、简答题、证明题四类，以 Q &amp; A 的形式给出题目与解答。题号与教材保持一致；对应的知识点讲解见 <a href="../discrete-mathematics-predicate-logic/" rel="">谓词逻辑</a>。</p>]]></description>
+</item>
+<item>
+    <title>Discrete Mathematics 谓词逻辑</title>
+    <link>https://note.nolang.xyz/posts/discrete-mathematics-predicate-logic/</link>
+    <pubDate>Sat, 03 Mar 2018 21:32:19 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/discrete-mathematics-predicate-logic/</guid>
+    <description><![CDATA[<p>命题逻辑把命题看作不可再分的整体，无法表达「有些」「所有」这类数量关系，也无法说明「任何偶数都能被 2 整除，6 是偶数，所以 6 能被 2 整除」这类推理为何正确。本章按教材第 3 章的脉络，先引入个体词、谓词与量词，再把自然语言命题写成谓词公式，随后讨论量词辖域、解释与赋值、谓词演算的等值式与蕴涵式、前束范式，最后介绍四条量词规则和谓词演算的推理方法。</p>]]></description>
 </item>
 </channel>
 </rss>

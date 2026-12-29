@@ -9,7 +9,7 @@
     <pubDate>Mon, 28 Dec 2026 12:35:00 &#43;0800</pubDate>
     <author>Jinyun</author>
     <guid>https://note.nolang.xyz/posts/primary-math-grade5-week3-sprint/</guid>
-    <description><![CDATA[<p>第 3 周对应第三轮冲刺复习，约 4 天。前两天做朝阳区近两年期末真题和一套模拟卷，重点整理选择题和解决问题的错题；后两天回看易错清单和答题习惯，查漏补缺，轻量收尾。</p>]]></description>
+    <description><![CDATA[<p>第 3 周安排 4 天。第 1 天从 2025—2026 学年朝阳区试卷中选题，第 2 天订正，第 3 天独立完成一套未做过的新版教材模拟卷，第 4 天复查错题。除整卷模拟外，每天约 20—30 分钟。</p>]]></description>
 </item>
 <item>
     <title>朝阳区五年级上册数学期末复习第 2 周：计算、图形与几何、解决问题专项</title>
@@ -17,7 +17,7 @@
     <pubDate>Mon, 28 Dec 2026 12:25:00 &#43;0800</pubDate>
     <author>Jinyun</author>
     <guid>https://note.nolang.xyz/posts/primary-math-grade5-week2-specials/</guid>
-    <description><![CDATA[<p>第 2 周对应第二轮专项复习，约 5 天。本周按计算、图形与几何、解决问题三个专项推进，每天各安排 10—15 分钟；先看方法，再动笔练，第 5 天做一次专项自测。第 1 周的单元知识继续滚动复习，做题时遇到模糊的概念及时翻回课本。</p>]]></description>
+    <description><![CDATA[<p>第 2 周用 5 天做专项复习，每天约 20—30 分钟。前两天练计算，第 3 天练图形与几何，第 4 天练解决问题，第 5 天把三个专项放在一起自测。遇到不清楚的算理或画法，翻回第 1 周用过的课本例题。</p>]]></description>
 </item>
 <item>
     <title>朝阳区五年级上册数学期末复习第 1 周：八个单元与课本例题</title>
@@ -25,7 +25,7 @@
     <pubDate>Mon, 28 Dec 2026 12:15:00 &#43;0800</pubDate>
     <author>Jinyun</author>
     <guid>https://note.nolang.xyz/posts/primary-math-grade5-week1-units/</guid>
-    <description><![CDATA[<p>第 1 周对应第一轮基础复习，约 5 天。本周过八个单元的课本例题和课后题，重点是三个新单元「观察简单组合体」「图形的运动」「用字母表示数和数量关系」；每天按表完成一个或两个单元的复习和配套练习，第 5 天回看新单元并做一次综合自测。</p>]]></description>
+    <description><![CDATA[<p>第 1 周用 5 天复习八个单元，每天约 20—30 分钟。前 4 天每天复习两个单元，重点练「观察简单组合体」「图形的运动」「用字母表示数和数量关系」。第 5 天用课本短题自测并订正。</p>]]></description>
 </item>
 <item>
     <title>朝阳区五年级上册数学期末知识点梳理（2026—2027 学年）</title>
@@ -33,44 +33,12 @@
     <pubDate>Mon, 28 Dec 2026 12:06:00 &#43;0800</pubDate>
     <author>Jinyun</author>
     <guid>https://note.nolang.xyz/posts/primary-math-grade5-final-review/</guid>
-    <description><![CDATA[<p>中科附小位于北京市朝阳区，数学执行朝阳区统一选用的教材。朝阳区小学数学用人教版，孩子本学期读五年级上册，使用 2026 年秋季起投入使用的 2024 年审定新教材（根据 2022 年版数学课程标准修订）。2026 年秋季，小学四、五、六年级的人教版数学上册统一启用新版，本学期教材与上一届五年级用的旧版有较大变化。本文是整套数学期末复习的总纲与使用说明；具体单元清单、专项训练和模拟冲刺已按一周的量拆分为三篇周计划。</p>]]></description>
-</item>
-<item>
-    <title>Discrete Mathematics 集合习题</title>
-    <link>https://note.nolang.xyz/posts/discrete-mathematics-sets-exercises/</link>
-    <pubDate>Fri, 25 Dec 2026 08:00:00 &#43;0800</pubDate>
-    <author>Jinyun</author>
-    <guid>https://note.nolang.xyz/posts/discrete-mathematics-sets-exercises/</guid>
-    <description><![CDATA[<p>本文整理教材《离散数学》第 4 章「集合」的课后习题（第 78～80 页），按选择题、填空题、简答题和证明题给出解答。题号沿用教材，个别题目补明了取值范围或量词的作用范围。对应的知识点讲解见 <a href="../discrete-mathematics-sets/" rel="">集合</a>。</p>]]></description>
-</item>
-<item>
-    <title>Discrete Mathematics 谓词逻辑习题</title>
-    <link>https://note.nolang.xyz/posts/discrete-mathematics-predicate-logic-exercises/</link>
-    <pubDate>Thu, 24 Dec 2026 08:00:00 &#43;0800</pubDate>
-    <author>Jinyun</author>
-    <guid>https://note.nolang.xyz/posts/discrete-mathematics-predicate-logic-exercises/</guid>
-    <description><![CDATA[<p>本文整理教材《离散数学》第 3 章「谓词逻辑」的课后习题（第 64～65 页），按单项选择题、填空题、简答题、证明题四类，以 Q &amp; A 的形式给出题目与解答。题号与教材保持一致；对应的知识点讲解见 <a href="../discrete-mathematics-predicate-logic/" rel="">谓词逻辑</a>。</p>]]></description>
-</item>
-<item>
-    <title>Discrete Mathematics 命题逻辑的推理理论习题</title>
-    <link>https://note.nolang.xyz/posts/discrete-mathematics-inference-exercises/</link>
-    <pubDate>Wed, 23 Dec 2026 08:00:00 &#43;0800</pubDate>
-    <author>Jinyun</author>
-    <guid>https://note.nolang.xyz/posts/discrete-mathematics-inference-exercises/</guid>
-    <description><![CDATA[<p>本文整理教材《离散数学》第 2 章「命题逻辑的推理理论」的课后习题（第 51～52 页），按单项选择题、填空题、简答题、证明题四类，以 Q &amp; A 的形式给出题目与解答。题号与教材保持一致。对应的知识点讲解见 <a href="../discrete-mathematics-inference/" rel="">命题逻辑的推理理论</a>。</p>]]></description>
-</item>
-<item>
-    <title>Discrete Mathematics 命题与命题公式习题</title>
-    <link>https://note.nolang.xyz/posts/discrete-mathematics-propositional-logic-exercises/</link>
-    <pubDate>Mon, 21 Dec 2026 21:50:00 &#43;0800</pubDate>
-    <author>Jinyun</author>
-    <guid>https://note.nolang.xyz/posts/discrete-mathematics-propositional-logic-exercises/</guid>
-    <description><![CDATA[<p>本文整理教材《离散数学》第 1 章「命题与命题公式」的课后习题（第 33～36 页），按单项选择题、填空题、简答题、证明题四类，以 Q &amp; A 的形式给出题目与解答。题号与教材保持一致，真值用 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi mathvariant="normal">/</mi><mi>F</mi></mrow><annotation encoding="application/x-tex">T/F</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span></span></span></span> 表示。对应的知识点讲解见 <a href="../discrete-mathematics-propositional-logic/" rel="">命题与命题公式</a>。</p>]]></description>
+    <description><![CDATA[<p>孩子在北京市朝阳区中科附小读五年级，本学期的数学复习按 2026 年秋季启用的人教版五年级上册安排。新版调整了几何和代数内容，上一届试卷中有些题需要改编。三周依次复习课本单元、练习专项、用往年题查漏并做一次整卷模拟。</p>]]></description>
 </item>
 <item>
     <title>Discrete Mathematics 离散数学速查与答题模板</title>
     <link>https://note.nolang.xyz/posts/discrete-mathematics-review/</link>
-    <pubDate>Mon, 21 Dec 2026 11:32:50 &#43;0800</pubDate>
+    <pubDate>Sat, 14 Apr 2018 14:45:45 &#43;0800</pubDate>
     <author>Jinyun</author>
     <guid>https://note.nolang.xyz/posts/discrete-mathematics-review/</guid>
     <description><![CDATA[<p>考前做题时，求主范式要固定变元顺序，求传递闭包要选对矩阵乘法，判断哈密顿图要分清必要条件和充分条件。这份速查按九章内容整理常用公式、24 条易错点和证明题的书写步骤。</p>]]></description>
@@ -78,10 +46,42 @@
 <item>
     <title>Discrete Mathematics 图的应用</title>
     <link>https://note.nolang.xyz/posts/discrete-mathematics-graph-applications/</link>
-    <pubDate>Sun, 20 Dec 2026 11:32:50 &#43;0800</pubDate>
+    <pubDate>Fri, 06 Apr 2018 09:44:34 &#43;0800</pubDate>
     <author>Jinyun</author>
     <guid>https://note.nolang.xyz/posts/discrete-mathematics-graph-applications/</guid>
     <description><![CDATA[<p>在掌握图的基本概念之后，本章讨论几类重要的图及其应用。内容包括欧拉图与哈密顿图的判别条件、平面图与欧拉公式、库拉托夫斯基定理、树、有根树与二叉树的遍历和表达式表示，以及生成树与最小生成树的 Prim、Kruskal 算法。这一章计算题和证明题较多，需要熟练掌握各类判别条件。</p>]]></description>
+</item>
+<item>
+    <title>Discrete Mathematics 图</title>
+    <link>https://note.nolang.xyz/posts/discrete-mathematics-graphs/</link>
+    <pubDate>Sat, 31 Mar 2018 11:12:07 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/discrete-mathematics-graphs/</guid>
+    <description><![CDATA[<p>图论用顶点和边描述离散对象之间的关联。本章介绍无向图、有向图、简单图、完全图、子图与顶点度等基本概念，握手定理及其推论，通路、回路与连通性，邻接矩阵的性质与通路计数，以及图的同构。掌握握手定理和邻接矩阵的计算是学习图论应用的前提。</p>]]></description>
+</item>
+<item>
+    <title>Discrete Mathematics 格与布尔代数</title>
+    <link>https://note.nolang.xyz/posts/discrete-mathematics-lattices-boolean-algebra/</link>
+    <pubDate>Fri, 30 Mar 2018 10:44:35 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/discrete-mathematics-lattices-boolean-algebra/</guid>
+    <description><![CDATA[<p>格是带有两个二元运算的特殊偏序集，布尔代数则是带有补运算的有补分配格。本章介绍格的偏序定义与代数定义、有界格与有补格、分配格的判别与 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">M_3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mn>5</mn></msub></mrow><annotation encoding="application/x-tex">N_5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">5</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 反例，以及布尔代数的基本性质、典型模型和判别步骤。</p>]]></description>
+</item>
+<item>
+    <title>Discrete Mathematics 代数系统的一般概念</title>
+    <link>https://note.nolang.xyz/posts/discrete-mathematics-algebraic-systems/</link>
+    <pubDate>Thu, 29 Mar 2018 11:44:25 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/discrete-mathematics-algebraic-systems/</guid>
+    <description><![CDATA[<p>代数系统研究集合上运算的性质与结构。本章从封闭性、交换律、结合律、分配律、吸收律、幺元、零元和逆元等基本概念出发，依次介绍半群、独异点、群与子群、环、整环和域的定义、判定方法与典型例子，并总结证明某结构是整环或域时的固定步骤。</p>]]></description>
+</item>
+<item>
+    <title>Discrete Mathematics 关系与函数</title>
+    <link>https://note.nolang.xyz/posts/discrete-mathematics-relations-functions/</link>
+    <pubDate>Mon, 19 Mar 2018 10:23:26 &#43;0800</pubDate>
+    <author>Jinyun</author>
+    <guid>https://note.nolang.xyz/posts/discrete-mathematics-relations-functions/</guid>
+    <description><![CDATA[<p>关系与函数把集合论推广到元素之间的联系和映射。本章介绍二元关系的表示方法、五种基本性质、逆关系、复合关系、关系幂与三种闭包，等价关系与划分、偏序关系与哈斯图，以及函数的分类、复合函数和反函数。关系性质的判别、闭包计算和哈斯图绘制是本章的核心题型。</p>]]></description>
 </item>
 </channel>
 </rss>
